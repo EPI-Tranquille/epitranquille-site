@@ -1,12 +1,14 @@
 /**
  * Vidéos de la page /tutoriels.
  *
- * La liste vient de l'app EPI Tranquille : shared/tutorials/tutorials.json,
- * écrit par son outil `just tuto-ajouter` et publié en fichier statique à
- * chaque déploiement de l'app. Rien à modifier ici pour ajouter une vidéo.
+ * La liste vient de l'app EPI Tranquille : le manifeste capsules/videos.json
+ * du bucket public, écrit par son outil `just capsule-publier` (dépôt de
+ * l'app, tools/capsules/README.md) et lu aussi par l'app web et l'app mobile.
+ * Rien à modifier ici pour ajouter une vidéo, ni à redéployer.
  *
- * src/data/tutorials.json en est une copie de secours, utilisée si le fichier
- * publié est injoignable ; la recopier de temps en temps suffit.
+ * src/data/tutorials.json en est une copie de secours, utilisée si le
+ * manifeste est injoignable ; la recopier de temps en temps suffit (les deux
+ * formats, manifeste et ancien catalogue, sont acceptés).
  *
  * Chaque vidéo a sa propre page /tutoriels/<slug> : c'est elle que Google
  * indexe dans ses résultats vidéo, car la vidéo y est le contenu principal.
@@ -38,8 +40,28 @@ export interface Tutorial {
   /**
    * Transcription ou texte de la vidéo, affiché sous le lecteur. Optionnel
    * mais recommandé : Google et les moteurs IA lisent ce texte, pas la vidéo.
+   * L'outil de publication la tire de la voix off du script.
    */
   transcript?: string
+  /** Fichier MP4 sur le bucket public (contentUrl pour Google). */
+  videoUrl?: string
+  /** Vignette sur le bucket public, sinon celle de YouTube. */
+  poster?: string
+}
+
+/** Entrée du manifeste capsules/videos.json (server/config/videos.py de l'app). */
+interface ManifestVideo {
+  slug: string
+  title: string
+  description: string | null
+  platform: Platform
+  level?: Level
+  url: string
+  poster: string | null
+  duration: number | null
+  date: string | null
+  youtube_id: string | null
+  transcript: string | null
 }
 
 export interface TutorialCatalog {
@@ -49,7 +71,7 @@ export interface TutorialCatalog {
 
 const CATALOG_URL =
   process.env.TUTORIALS_JSON_URL ??
-  'https://epitranquille-static.s3.eu-west-3.amazonaws.com/tutorials/tutorials.json'
+  'https://epitranquille-public.s3.eu-west-3.amazonaws.com/capsules/videos.json'
 
 export const youtubeChannelUrl =
   'https://www.youtube.com/channel/UCVw1rgsmCZj2N8g6iJWCyUQ'
@@ -99,14 +121,67 @@ function isCatalog(data: unknown): data is TutorialCatalog {
   )
 }
 
+function formatDuration(seconds: number): string {
+  let total = Math.round(seconds)
+  let hours = Math.floor(total / 3600)
+  let minutes = Math.floor((total % 3600) / 60)
+  let rest = String(total % 60).padStart(2, '0')
+  return hours
+    ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}`
+    : `${minutes}:${rest}`
+}
+
+/**
+ * Manifeste de l'app -> catalogue du site. Seules les vidéos publiées sur
+ * YouTube (lecteur et player_loc) et datées (Google ignore une vidéo sans
+ * date) ont une page.
+ */
+export function catalogFromManifest(data: unknown): TutorialCatalog | null {
+  let manifest = data as {
+    playlists?: TutorialCatalog['playlists']
+    videos?: ManifestVideo[]
+  }
+  if (!Array.isArray(manifest?.videos)) {
+    return null
+  }
+  let tutorials = manifest.videos
+    .filter(
+      (video) =>
+        typeof video?.slug === 'string' &&
+        typeof video.youtube_id === 'string' &&
+        typeof video.date === 'string' &&
+        video.platform in platforms,
+    )
+    .map((video): Tutorial => ({
+      slug: video.slug,
+      title: video.title,
+      description: video.description ?? '',
+      platform: video.platform,
+      level:
+        video.level && video.level in levels ? video.level : 'prise-en-main',
+      youtubeId: video.youtube_id as string,
+      publishedAt: video.date as string,
+      ...(video.duration && { duration: formatDuration(video.duration) }),
+      ...(video.transcript && { transcript: video.transcript }),
+      ...(video.url && { videoUrl: video.url }),
+      ...(video.poster && { poster: video.poster }),
+    }))
+  let catalog = { playlists: manifest.playlists, tutorials } as TutorialCatalog
+  return isCatalog(catalog) ? catalog : null
+}
+
+function parseCatalog(data: unknown): TutorialCatalog | null {
+  return catalogFromManifest(data) ?? (isCatalog(data) ? data : null)
+}
+
 /** Lu côté serveur et mis en cache une heure : aucune requête par visiteur. */
 export async function getTutorialCatalog(): Promise<TutorialCatalog> {
   try {
     let response = await fetch(CATALOG_URL, { next: { revalidate: 3600 } })
     if (response.ok) {
-      let data: unknown = await response.json()
-      if (isCatalog(data)) {
-        return data
+      let catalog = parseCatalog(await response.json())
+      if (catalog) {
+        return catalog
       }
     }
     console.warn(
@@ -117,7 +192,7 @@ export async function getTutorialCatalog(): Promise<TutorialCatalog> {
       `Tutoriels : ${CATALOG_URL} injoignable (${error instanceof Error ? error.message : error}), copie de secours utilisée.`,
     )
   }
-  return fallbackCatalog as TutorialCatalog
+  return parseCatalog(fallbackCatalog) as TutorialCatalog
 }
 
 export async function getTutorials(): Promise<Tutorial[]> {
@@ -129,7 +204,10 @@ export function watchUrl(tutorial: Tutorial): string {
 }
 
 export function thumbnailUrl(tutorial: Tutorial): string {
-  return `https://i.ytimg.com/vi/${tutorial.youtubeId}/hqdefault.jpg`
+  return (
+    tutorial.poster ??
+    `https://i.ytimg.com/vi/${tutorial.youtubeId}/hqdefault.jpg`
+  )
 }
 
 export function embedUrl(tutorial: Tutorial): string {
@@ -175,7 +253,9 @@ export function videoObjectSchema(
     uploadDate: tutorial.publishedAt,
     ...(tutorial.duration && { duration: isoDuration(tutorial.duration) }),
     ...(tutorial.transcript && { transcript: tutorial.transcript }),
-    contentUrl: watchUrl(tutorial),
+    // Le fichier vidéo lui-même quand il est hébergé chez nous : Google
+    // l'indexe mieux qu'une page YouTube.
+    contentUrl: tutorial.videoUrl ?? watchUrl(tutorial),
     embedUrl: embedUrl(tutorial),
     url: `${siteUrl}${tutorialPath(tutorial)}`,
     inLanguage: 'fr',
