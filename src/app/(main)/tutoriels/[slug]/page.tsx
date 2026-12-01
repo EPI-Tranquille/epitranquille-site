@@ -1,6 +1,6 @@
 import { type Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
 import { CallToAction } from '@/components/CallToAction'
 import { Container } from '@/components/Container'
@@ -10,6 +10,7 @@ import {
   embedUrl,
   levels,
   platforms,
+  retiredTutorials,
   thumbnailUrl,
   getTutorials,
   tutorialPath,
@@ -18,7 +19,8 @@ import {
 
 // Pages générées au build pour les vidéos connues. Une vidéo ajoutée depuis
 // dans le fichier de l'app a sa page générée à la première visite ; un slug
-// absent du fichier renvoie une 404.
+// absent du fichier renvoie une 404, sauf un ancien slug (retiredTutorials),
+// redirigé.
 export const dynamicParams = true
 
 export async function generateStaticParams() {
@@ -63,8 +65,17 @@ export default async function TutorielPage({
 }: {
   params: Promise<{ slug: string }>
 }) {
-  let tutorial = await findTutorial((await params).slug)
+  let slug = (await params).slug
+  let tutorial = await findTutorial(slug)
   if (!tutorial) {
+    if (Object.hasOwn(retiredTutorials, slug)) {
+      let replacementSlug = retiredTutorials[slug]
+      let replacement = replacementSlug && (await findTutorial(replacementSlug))
+      if (replacement) {
+        permanentRedirect(tutorialPath(replacement))
+      }
+      redirect('/tutoriels')
+    }
     notFound()
   }
 

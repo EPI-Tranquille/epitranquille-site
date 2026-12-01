@@ -103,6 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         description: tutorial.description,
         thumbnail_loc: thumbnailUrl(tutorial),
         player_loc: embedUrl(tutorial),
+        ...(tutorial.videoUrl && { content_loc: tutorial.videoUrl }),
         publication_date: tutorial.publishedAt,
         ...(tutorial.duration && {
           duration: durationInSeconds(tutorial.duration),
