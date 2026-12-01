@@ -195,6 +195,18 @@ export async function getTutorialCatalog(): Promise<TutorialCatalog> {
   return parseCatalog(fallbackCatalog) as TutorialCatalog
 }
 
+/**
+ * Slugs déjà publiés sur le site (pages indexées) qui ne sont plus dans le
+ * manifeste, avec le slug de la vidéo qui les remplace. Leur page redirige :
+ * vers la remplaçante (308) dès qu'elle est publiée, sinon vers /tutoriels
+ * (307, temporaire : la page revient si le slug est republié). Ne pas retirer
+ * une entrée tant que l'ancienne page peut être indexée.
+ */
+export const retiredTutorials: Record<string, string | null> = {
+  'creer-son-compte': null, // à republier avec la nouvelle interface, même slug
+  'modifier-supprimer-parc': 'gerer-ses-parcs-mobile',
+}
+
 export async function getTutorials(): Promise<Tutorial[]> {
   return (await getTutorialCatalog()).tutorials
 }
