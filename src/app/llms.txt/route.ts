@@ -1,6 +1,6 @@
 import { appStoreUrl, playStoreUrl } from '@/config/links'
 import { getAllArticles } from '@/lib/articles'
-import { SITE_URL } from '@/lib/seo'
+import { SITE_URL, facebookUrl, instagramUrl } from '@/lib/seo'
 import { getTutorials, tutorialPath } from '@/lib/tutorials'
 
 // Généré au build : résumé du site au format llms.txt (https://llmstxt.org),
@@ -36,6 +36,8 @@ export async function GET() {
 - [SNAPEC](${SITE_URL}/snapec): offre pour les adhérent·es du SNAPEC
 - [Tutoriels vidéo](${SITE_URL}/tutoriels)
 - [À propos](${SITE_URL}/about)
+- [Instagram](${instagramUrl})
+- [Facebook](${facebookUrl})
 
 ## Guides et articles
 
