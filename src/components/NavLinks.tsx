@@ -1,7 +1,6 @@
 'use client'
 
 import clsx from 'clsx'
-import { AnimatePresence, motion } from 'framer-motion'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 
@@ -136,7 +135,8 @@ export const navigation: Array<NavGroup | { label: string; href: string }> = [
       {
         label: 'Pour qui ?',
         href: '/pour-qui',
-        description: 'Moniteur·rices, clubs, salles et collectivités',
+        description:
+          'Moniteur·rices, guides, clubs, collectivités, SUAPS, secours…',
         icon: UsersIcon,
       },
     ],
@@ -243,41 +243,42 @@ function NavDropdown({ group }: { group: NavGroup }) {
           )}
         />
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={panelId}
-            initial={{ opacity: 0, y: 8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.15 }}
-            className="absolute top-full left-1/2 z-50 w-96 -translate-x-1/2 pt-4"
-          >
-            <div className="rounded-2xl bg-white p-2 shadow-xl ring-1 shadow-gray-900/10 ring-gray-900/5">
-              {group.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50"
-                >
-                  <span className="bg-primary/10 text-primary group-hover:bg-primary flex h-10 w-10 flex-none items-center justify-center rounded-lg transition-colors group-hover:text-white">
-                    <item.icon className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold text-gray-900">
-                      {item.label}
-                    </span>
-                    <span className="mt-0.5 block text-sm text-gray-600">
-                      {item.description}
-                    </span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </motion.div>
+      {/* Le panneau reste toujours dans le HTML (masqué en CSS quand il est
+          fermé) pour que les moteurs de recherche suivent ses liens. `inert`
+          le retire du clavier et des lecteurs d'écran tant qu'il est fermé. */}
+      <div
+        id={panelId}
+        inert={!open}
+        className={clsx(
+          'absolute top-full left-1/2 z-50 w-96 -translate-x-1/2 pt-4 transition duration-150',
+          open
+            ? 'visible translate-y-0 scale-100 opacity-100'
+            : 'invisible translate-y-2 scale-[0.98] opacity-0',
         )}
-      </AnimatePresence>
+      >
+        <div className="rounded-2xl bg-white p-2 shadow-xl ring-1 shadow-gray-900/10 ring-gray-900/5">
+          {group.items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50"
+            >
+              <span className="bg-primary/10 text-primary group-hover:bg-primary flex h-10 w-10 flex-none items-center justify-center rounded-lg transition-colors group-hover:text-white">
+                <item.icon className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-gray-900">
+                  {item.label}
+                </span>
+                <span className="mt-0.5 block text-sm text-gray-600">
+                  {item.description}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
