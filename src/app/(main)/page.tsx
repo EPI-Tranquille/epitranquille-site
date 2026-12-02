@@ -1,3 +1,4 @@
+import { Audiences } from '@/components/Audiences'
 import { CallToAction } from '@/components/CallToAction'
 import { Faqs } from '@/components/Faqs'
 import { Hero } from '@/components/Hero'
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
       'EPI Tranquille — Registre EPI escalade, canyoning, alpinisme, spéléo et via ferrata',
   },
   description:
-    "Le registre EPI sur mesure des pros de l'escalade, du canyoning, de l'alpinisme, de la spéléologie et de la via ferrata : moniteur·rices BE, DEJEPS, CQP, clubs, salles d'escalade et collectivités. Conçu selon la norme NF S72-701. Essai gratuit, web et mobile.",
+    "Le registre EPI sur mesure des pros de l'escalade, du canyoning, de l'alpinisme, de la spéléologie et de la via ferrata : moniteur·rices BE, DEJEPS, CQP, guides, clubs, salles d'escalade, collectivités, SUAPS et secours en montagne. Conçu selon la norme NF S72-701. Essai gratuit, web et mobile.",
   alternates: {
     canonical: '/',
   },
@@ -201,6 +202,7 @@ export default function Home() {
       <JsonLd data={PageSchema} />
       <Hero />
       <Specialisation />
+      <Audiences />
       <PrimaryFeatures />
       <WebFeatures />
       {/* <Reviews /> */}
