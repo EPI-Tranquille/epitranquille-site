@@ -27,7 +27,7 @@ const snapecFaqs: Faq[] = [
   {
     question: 'Le registre EPI est-il gratuit pour les adhérent·es du SNAPEC ?',
     answer:
-      "Oui. Dans le cadre du partenariat entre le SNAPEC et EPI Tranquille, un forfait développé spécialement pour les adhérent·es est mis à disposition gratuitement, tant que l'adhésion au SNAPEC est active.",
+      "Oui. Dans le cadre du partenariat entre le SNAPEC et EPI Tranquille, un forfait développé spécialement pour les adhérent·es est mis à disposition gratuitement, tant que l'adhésion au SNAPEC est active : jusqu'à 3 parcs, 500 EPI par parc et 3 utilisateurs par parc.",
   },
   {
     question: 'Comment activer mon compte EPI Tranquille avec le SNAPEC ?',
@@ -282,10 +282,11 @@ export default function SnapecPage() {
                 Pour simplifier cette gestion, le SNAPEC et EPI Tranquille se
                 sont associés : chaque adhérent·e bénéficie gratuitement d'un
                 registre EPI numérique, accessible depuis l'extranet du
-                syndicat, sur le web et sur l'application mobile. Ajout des EPI
-                depuis une base de données de produits, date de mise au rebut
-                calculée, alertes avant les contrôles et export PDF du registre
-                sont inclus.
+                syndicat, sur le web et sur l'application mobile : jusqu'à 3
+                parcs, 500 EPI par parc et 3 utilisateurs par parc. Ajout des
+                EPI depuis une base de données de produits, date de mise au
+                rebut calculée, alertes avant les contrôles et export PDF du
+                registre sont inclus.
               </p>
               <p>
                 Pour en savoir plus sur vos obligations, lisez notre article{' '}
