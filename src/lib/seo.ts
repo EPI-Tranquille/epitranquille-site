@@ -28,7 +28,14 @@ export const WEB_APP_ID = `${SITE_URL}/#webapp`
  * nouveau profil (fiche Google Business Profile, LinkedIn, Facebook,
  * Instagram…) dès qu'il existe.
  */
-export const sameAs = [youtubeChannelUrl, appStoreUrl, playStoreUrl]
+export const instagramUrl = 'https://www.instagram.com/epi.tranquille/'
+
+export const sameAs = [
+  youtubeChannelUrl,
+  instagramUrl,
+  appStoreUrl,
+  playStoreUrl,
+]
 
 export const organizationSchema: WithContext<Organization> = {
   '@context': 'https://schema.org',
