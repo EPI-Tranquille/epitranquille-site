@@ -18,6 +18,14 @@ const nextConfig = {
           '/?utm_source=sticker&utm_medium=qrcode&utm_campaign=onboarding',
         permanent: false,
       },
+      // URL imprimée dans le QR code du flyer de présentation (dépôt
+      // epitranquille-com, flyers/presentation) : mêmes règles que ci-dessus.
+      {
+        source: '/flyer',
+        destination:
+          '/?utm_source=flyer&utm_medium=qrcode&utm_campaign=presentation',
+        permanent: false,
+      },
     ]
   },
 }
