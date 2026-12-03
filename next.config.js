@@ -18,6 +18,20 @@ const nextConfig = {
           '/?utm_source=sticker&utm_medium=qrcode&utm_campaign=onboarding',
         permanent: false,
       },
+      // Une adresse par support imprimé, pour distinguer leurs visites dans
+      // PostHog. Mêmes règles que ci-dessus une fois l'adresse imprimée.
+      {
+        source: '/onboarding-sticker',
+        destination:
+          '/?utm_source=sticker&utm_medium=qrcode&utm_campaign=onboarding',
+        permanent: false,
+      },
+      {
+        source: '/onboarding-flyer',
+        destination:
+          '/?utm_source=flyer&utm_medium=qrcode&utm_campaign=onboarding',
+        permanent: false,
+      },
     ]
   },
 }
