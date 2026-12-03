@@ -61,7 +61,7 @@ const features = [
     alt: "Réglage des alertes avant l'expiration d'un EPI ou le contrôle périodique du parc dans l'application mobile.",
   },
   {
-    name: 'Historique des contrôles',
+    name: 'Historique de chaque EPI',
     description:
       'Retrouvez l’historique complet de chaque EPI : fabrication, achat, mise en service et chaque contrôle avec sa date, son auteur·e et son statut.',
     image: screenshotControles,
