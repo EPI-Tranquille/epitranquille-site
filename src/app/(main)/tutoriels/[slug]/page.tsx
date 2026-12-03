@@ -5,13 +5,12 @@ import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { CallToAction } from '@/components/CallToAction'
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
-import { SITE_URL, breadcrumbSchema } from '@/lib/seo'
+import { SITE_URL, breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import {
   embedUrl,
   levels,
   platforms,
   retiredTutorials,
-  thumbnailUrl,
   getTutorials,
   tutorialPath,
   videoObjectSchema,
@@ -41,23 +40,19 @@ export async function generateMetadata({
     return {}
   }
   let platform = platforms[tutorial.platform].label.toLowerCase()
-  return {
+  return pageMetadata({
     title: `${tutorial.title} — Tutoriel ${platform}`,
     description: `${tutorial.description} Tutoriel vidéo EPI Tranquille pour l'${platform}.`,
-    alternates: {
-      canonical: tutorialPath(tutorial),
-    },
+    path: tutorialPath(tutorial),
+    ownCover: true,
     openGraph: {
       type: 'video.other',
-      siteName: 'EPI Tranquille',
-      locale: 'fr_FR',
       title: tutorial.title,
       description: tutorial.description,
-      url: tutorialPath(tutorial),
-      images: [{ url: thumbnailUrl(tutorial), width: 480, height: 360 }],
+      // Couverture générée par opengraph-image.tsx (vignette de la vidéo).
       videos: [{ url: embedUrl(tutorial) }],
     },
-  }
+  })
 }
 
 export default async function TutorielPage({

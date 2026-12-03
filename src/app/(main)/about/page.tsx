@@ -1,18 +1,16 @@
 import { CallToAction } from '@/components/CallToAction'
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'À propos',
   description:
     "L'auteur derrière l'application qui simplifie la gestion du registre EPI pour les professionnels de l'escalade, du canyoning, de la spéléologie et des sports de montagne.",
-  alternates: {
-    canonical: '/about',
-  },
-}
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (

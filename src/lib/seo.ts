@@ -1,3 +1,4 @@
+import { type Metadata } from 'next'
 import {
   type BreadcrumbList,
   type Organization,
@@ -125,3 +126,63 @@ export function breadcrumbSchema(
  */
 export const appRating: { ratingValue: number; ratingCount: number } | null =
   null
+
+export const DEFAULT_OG_IMAGE = {
+  url: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'EPI Tranquille, le registre EPI sur le web et mobile : tableau de bord web et application iPhone et Android',
+}
+
+type OpenGraph = NonNullable<Metadata['openGraph']>
+
+/**
+ * Métadonnées d'une page : titre, description, adresse canonique et balises
+ * Open Graph (aperçus Facebook, LinkedIn, WhatsApp, X…).
+ *
+ * Next.js ne fusionne pas `openGraph` d'un niveau à l'autre : dès qu'une page
+ * le définit, celui du layout racine est remplacé en entier, et une page qui
+ * ne le définit pas n'a ni og:url ni og:title propre. D'où ce helper, à
+ * utiliser pour chaque page.
+ *
+ * L'image : la couverture par défaut (src/app/opengraph-image.tsx), sauf si
+ * la page a la sienne (fichier `opengraph-image.tsx` dans son dossier) : passer
+ * alors `ownCover: true`, sinon Next.js garde l'image déclarée ici et ignore
+ * celle du fichier. X/Twitter reprend titre, description et image.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  absoluteTitle = false,
+  ownCover = false,
+  openGraph,
+}: {
+  /** Titre de la page, complété par « - EPI Tranquille » dans l'onglet. */
+  title: string
+  description: string
+  /** Adresse de la page, par exemple '/snapec'. */
+  path: string
+  /** Titre affiché tel quel dans l'onglet, sans le suffixe. */
+  absoluteTitle?: boolean
+  /** La page a sa couverture, générée par opengraph-image.tsx dans son dossier. */
+  ownCover?: boolean
+  /** Champs Open Graph en plus (type article, dates…). */
+  openGraph?: Partial<OpenGraph>
+}): Metadata {
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: 'website',
+      siteName: 'EPI Tranquille',
+      locale: 'fr_FR',
+      title,
+      description,
+      url: path,
+      ...(!ownCover && { images: [DEFAULT_OG_IMAGE] }),
+      ...openGraph,
+    } as OpenGraph,
+  }
+}

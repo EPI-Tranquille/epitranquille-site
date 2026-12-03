@@ -1,15 +1,15 @@
 import { Container } from '@/components/Container'
 import { type Metadata } from 'next'
+
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Politique de gestion des cookies',
   description:
     "Politique de gestion des cookies d'EPI Tranquille : cookies utilisés, finalités et comment gérer vos préférences.",
-  alternates: {
-    canonical: '/politique-cookies',
-  },
-}
+  path: '/politique-cookies',
+})
 
 export default function PolitiqueCookies() {
   return (

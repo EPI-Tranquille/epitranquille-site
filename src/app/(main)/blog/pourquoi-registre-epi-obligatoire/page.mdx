@@ -1,5 +1,6 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import { articleOpenGraph } from '@/lib/articles'
+import { pageMetadata } from '@/lib/seo'
 
 export const article = {
   title:
@@ -10,15 +11,14 @@ export const article = {
   date: '2026-08-01',
 }
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Pourquoi le registre EPI est obligatoire',
   description:
     "Registre EPI, contrôle annuel, traçabilité : un rappel des obligations qui encadrent la pratique professionnelle de l'escalade, du canyoning et de la spéléologie, et des méthodes pour le tenir à jour sans y passer vos soirées.",
-  alternates: {
-    canonical: '/blog/pourquoi-registre-epi-obligatoire',
-  },
+  path: '/blog/pourquoi-registre-epi-obligatoire',
+  ownCover: true,
   openGraph: articleOpenGraph(article),
-}
+})
 
 export default (props) => (
   <ArticleLayout
@@ -78,6 +78,6 @@ Vous partez de zéro ? Téléchargez notre
 il vous servira de registre en attendant, et s'importe tel quel dans
 l'application.
 
-*Ce contenu est fourni à titre informatif et ne remplace pas les textes
+_Ce contenu est fourni à titre informatif et ne remplace pas les textes
 réglementaires en vigueur ni les recommandations de votre fédération ou
-syndicat professionnel.*
+syndicat professionnel._

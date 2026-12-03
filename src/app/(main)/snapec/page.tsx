@@ -2,20 +2,19 @@ import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { type Faq, Faqs, faqs } from '@/components/Faqs'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import logo_snapec from '@/images/logos/logo_snapec.png'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'SNAPEC : registre EPI gratuit pour les adhérent·es',
   description:
     "Partenaire du SNAPEC, EPI Tranquille offre aux adhérent·es un registre EPI gratuit, web et mobile : activation depuis l'extranet SNAPEC « Gestion de mes EPI » ou par inscription directe, contrôles et alertes inclus.",
-  alternates: {
-    canonical: '/snapec',
-  },
-}
+  path: '/snapec',
+  ownCover: true,
+})
 
 const SIGNUP_URL =
   'https://app.epitranquille.com/signup/?utm_source=snapec&utm_medium=partner&utm_campaign=snapec-org'

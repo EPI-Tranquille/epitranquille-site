@@ -1,15 +1,15 @@
 import { Container } from '@/components/Container'
 import { type Metadata } from 'next'
+
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Politique de confidentialité',
   description:
     'Politique de confidentialité d’EPI Tranquille : données collectées, finalités, durée de conservation et vos droits (RGPD).',
-  alternates: {
-    canonical: '/politique-confidentialite',
-  },
-}
+  path: '/politique-confidentialite',
+})
 
 export default function PolitiqueConfidentialite() {
   return (

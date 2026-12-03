@@ -3,18 +3,17 @@ import { CircleBackground } from '@/components/CircleBackground'
 import { Container } from '@/components/Container'
 import { partners } from '@/lib/partners'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 import Image from 'next/image'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Devenir partenaire',
   description:
     'Syndicats, regroupements de professionnels, clubs, centres de formation, universités et collectivités : proposez à vos adhérent·es un accès privilégié à EPI Tranquille.',
-  alternates: {
-    canonical: '/devenir-partenaire',
-  },
-}
+  path: '/devenir-partenaire',
+  ownCover: true,
+})
 
 const CONTACT_MAIL = 'contact@epitranquille.com'
 const CONTACT_SUBJECT = encodeURIComponent('Devenir partenaire EPI Tranquille')

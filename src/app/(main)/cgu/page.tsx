@@ -1,15 +1,15 @@
 import { Container } from '@/components/Container'
 import { type Metadata } from 'next'
+
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Conditions d'utilisation",
   description:
     "Conditions générales d'utilisation d'EPI Tranquille : accès au service, compte utilisateur, engagements et responsabilités des parties.",
-  alternates: {
-    canonical: '/cgu',
-  },
-}
+  path: '/cgu',
+})
 
 export default function ConditionsUtilisation() {
   return (

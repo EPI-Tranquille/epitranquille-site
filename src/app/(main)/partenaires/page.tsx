@@ -2,19 +2,18 @@ import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { partners } from '@/lib/partners'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Partenaires',
   description:
     "SNAPEC, SNPSC et autres partenaires d'EPI Tranquille : découvrez les organisations qui font bénéficier leurs adhérent·es d'un accès privilégié à l'application.",
-  alternates: {
-    canonical: '/partenaires',
-  },
-}
+  path: '/partenaires',
+  ownCover: true,
+})
 
 function HandshakeIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (

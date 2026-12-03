@@ -1,16 +1,14 @@
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Nous contacter',
   description:
     'Une question sur EPI Tranquille, votre compte ou un partenariat ? Contactez notre équipe par e-mail, nous vous répondons rapidement.',
-  alternates: {
-    canonical: '/contact',
-  },
-}
+  path: '/contact',
+})
 
 export default function ContactPage() {
   return (

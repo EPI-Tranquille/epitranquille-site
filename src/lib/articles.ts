@@ -14,23 +14,14 @@ export interface ArticleWithSlug extends Article {
   slug: string
 }
 
-// Open Graph d'un article : défini page par page, il remplace celui du layout
-// racine, d'où la reprise de siteName, locale et de l'image générée par
-// src/app/opengraph-image.tsx.
+// Champs Open Graph propres à un article, à passer à pageMetadata
+// (src/lib/seo.ts). L'image de couverture est générée par le fichier
+// opengraph-image.tsx du dossier de l'article.
 export function articleOpenGraph(article: Article) {
   return {
     type: 'article' as const,
-    siteName: 'EPI Tranquille',
-    locale: 'fr_FR',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'EPI Tranquille - Gérez vos EPI simplement.',
-      },
-    ],
     publishedTime: article.date,
+    modifiedTime: article.updated ?? article.date,
     authors: [article.author],
   }
 }

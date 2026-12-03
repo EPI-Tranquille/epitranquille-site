@@ -1,5 +1,6 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import { articleOpenGraph } from '@/lib/articles'
+import { pageMetadata } from '@/lib/seo'
 import { AppStoreLink } from '@/components/AppStoreLink'
 import { GooglePlayLink } from '@/components/GooglePlayLink'
 
@@ -11,14 +12,13 @@ export const article = {
   date: '2026-08-21',
 }
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'EPI Tranquille arrive sur mobile',
   description: article.description,
-  alternates: {
-    canonical: '/blog/epi-tranquille-arrive-sur-mobile',
-  },
+  path: '/blog/epi-tranquille-arrive-sur-mobile',
+  ownCover: true,
   openGraph: articleOpenGraph(article),
-}
+})
 
 export default (props) => (
   <ArticleLayout
