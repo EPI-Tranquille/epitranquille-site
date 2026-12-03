@@ -25,6 +25,11 @@
   (étoiles, prix). Ne jamais inventer ni laisser vieillir la note.
 - **Chaque nouvelle vidéo** : l'ajouter dans `src/lib/tutorials.ts` avec un
   `slug`, une `publishedAt`, une `duration` et si possible une `transcript`.
+- **Modèle de registre EPI** (`public/modele-registre-epi.xlsx`) : copie
+  du modèle d'import de l'app (`public/modele-import-epi.xlsx` dans le dépôt
+  `epitranquille`, généré par `docs/templates/build_import_template.py`).
+  Le recopier ici à chaque modification du modèle de l'app, en gardant le
+  même nom de fichier : l'adresse est référencée.
 - **Un article par requête visée** : le blog est le meilleur levier pour
   « durée de vie EPI », « contrôle EPI », « registre EPI », « fiche de vie
   EPI », « EPI canyoning », « EPI spéléo »… Penser au champ `updated` quand
