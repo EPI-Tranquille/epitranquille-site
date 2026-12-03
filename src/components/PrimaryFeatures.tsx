@@ -21,23 +21,23 @@ const features = [
   {
     name: 'Tableau de bord',
     description:
-      "Visualisez en un coup d'œil l'état de votre parc EPI et la date de votre prochaine inspection.",
+      "Visualisez en un coup d'œil l'état de votre parc EPI, la date de votre prochain contrôle et téléchargez votre registre PDF.",
     image: screenshotDashboard,
-    alt: "Tableau de bord de l'application mobile EPI Tranquille : état du parc EPI (valides, à surveiller, réformés) et date du prochain contrôle.",
+    alt: "Tableau de bord de l'application mobile EPI Tranquille : compte à rebours avant le prochain contrôle, registre PDF et état du parc EPI.",
   },
   {
     name: 'Identifier par photo',
     description:
       'Photographiez votre EPI pour identifier automatiquement le produit pendant que vous scannez son numéro de série, QR Code ou datamatrix.',
     image: screenshotIdentifierPhoto,
-    alt: "Identification d'un EPI par photo dans l'application mobile, pendant le scan de son numéro de série, QR code ou datamatrix.",
+    alt: "Scan de l'étiquette d'un mousqueton dans l'application mobile pour identifier l'EPI et lire son numéro de série.",
   },
   {
     name: 'Ajouter un EPI rapidement',
     description:
-      'Ajoutez un EPI à votre registre en quelques secondes, grâce aux informations pré-remplies.',
+      'Choisissez le modèle dans le catalogue et ajoutez un EPI à votre registre en quelques secondes, grâce aux informations pré-remplies.',
     image: screenshotAjouter,
-    alt: "Ajout d'un EPI au registre depuis l'application mobile avec les informations du produit pré-remplies.",
+    alt: "Choix du modèle d'un EPI dans le catalogue de l'application mobile, par catégorie et fabricant, pour pré-remplir ses informations.",
   },
   {
     name: 'Registre complet',
@@ -63,9 +63,9 @@ const features = [
   {
     name: 'Historique des contrôles',
     description:
-      'Retrouvez tout l’historique de vos contrôles : dates, auteur·e et statut de chaque EPI contrôlé.',
+      'Retrouvez l’historique complet de chaque EPI : fabrication, achat, mise en service et chaque contrôle avec sa date, son auteur·e et son statut.',
     image: screenshotControles,
-    alt: 'Historique des contrôles EPI sur mobile : date, auteur·e et statut de chaque EPI contrôlé.',
+    alt: "Historique d'un EPI sur mobile : dates de fabrication, d'achat, de mise en service et contrôles avec leur auteur·e et leur statut.",
   },
   {
     name: 'Mode hors-connexion',
