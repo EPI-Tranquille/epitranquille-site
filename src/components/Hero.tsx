@@ -193,7 +193,7 @@ export function Hero() {
               <PhoneFrame className="mx-auto max-w-[366px]" priority>
                 <Image
                   src={screenshotHero}
-                  alt="Tableau de bord de l'application mobile EPI Tranquille"
+                  alt="Tableau de bord de l'application mobile EPI Tranquille : prochain contrôle, registre PDF et état du parc EPI"
                   className="h-full w-full object-cover"
                   priority
                 />
