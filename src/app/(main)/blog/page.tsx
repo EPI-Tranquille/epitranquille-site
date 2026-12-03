@@ -1,18 +1,17 @@
 import { Container } from '@/components/Container'
 import { getAllArticles } from '@/lib/articles'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog',
   description:
     'Conseils, actualités et bonnes pratiques pour gérer votre registre EPI : obligations réglementaires, contrôles, escalade, canyoning, spéléologie et via ferrata.',
-  alternates: {
-    canonical: '/blog',
-  },
-}
+  path: '/blog',
+  ownCover: true,
+})
 
 function formatDate(dateString: string) {
   return new Date(`${dateString}T00:00:00Z`).toLocaleDateString('fr-FR', {

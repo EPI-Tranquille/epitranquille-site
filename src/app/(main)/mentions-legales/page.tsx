@@ -1,15 +1,15 @@
 import { Container } from '@/components/Container'
 import { type Metadata } from 'next'
+
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Mentions légales',
   description:
     'Mentions légales du site EPI Tranquille : éditeur, hébergeur et informations juridiques.',
-  alternates: {
-    canonical: '/mentions-legales',
-  },
-}
+  path: '/mentions-legales',
+})
 
 export default function MentionsLegales() {
   return (

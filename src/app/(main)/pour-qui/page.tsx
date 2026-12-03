@@ -4,7 +4,7 @@ import { CallToAction } from '@/components/CallToAction'
 import { Container } from '@/components/Container'
 import { normeNfS72701Url } from '@/config/links'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import {
   OutlineIcon,
   audienceIcons as icons,
@@ -13,14 +13,13 @@ import {
 } from '@/lib/audiences'
 import { type Metadata } from 'next'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Pour qui est fait EPI Tranquille ?',
   description:
     "Registre EPI sur mesure pour les encadrant·es d'escalade, canyoning, alpinisme, spéléologie et via ferrata (BE, DEJEPS, DESJEPS, CQP, guides), les clubs, salles d'escalade, collectivités, universités, SUAPS et organismes de secours (PGHM, CRS Montagne, SDIS). Conçu selon la norme NF S72-701.",
-  alternates: {
-    canonical: '/pour-qui',
-  },
-}
+  path: '/pour-qui',
+  ownCover: true,
+})
 
 function AudienceCard({ audience }: { audience: Audience }) {
   return (

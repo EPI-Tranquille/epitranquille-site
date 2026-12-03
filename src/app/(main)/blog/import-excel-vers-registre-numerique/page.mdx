@@ -1,23 +1,23 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import { articleOpenGraph } from '@/lib/articles'
+import { pageMetadata } from '@/lib/seo'
 
 export const article = {
   title: 'Modèle de registre EPI Excel gratuit : comment bien démarrer ?',
   description:
-    "Téléchargez gratuitement notre modèle de registre EPI au format Excel : une ligne par EPI, colonnes expliquées, contrôles et états. Remplissez-le, puis importez-le tel quel dans EPI Tranquille.",
+    'Téléchargez gratuitement notre modèle de registre EPI au format Excel : une ligne par EPI, colonnes expliquées, contrôles et états. Remplissez-le, puis importez-le tel quel dans EPI Tranquille.',
   author: 'EPI Tranquille',
   date: '2026-09-08',
   updated: '2026-12-03',
 }
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: article.title,
   description: article.description,
-  alternates: {
-    canonical: '/blog/import-excel-vers-registre-numerique',
-  },
+  path: '/blog/import-excel-vers-registre-numerique',
+  ownCover: true,
   openGraph: articleOpenGraph(article),
-}
+})
 
 export default (props) => (
   <ArticleLayout
@@ -135,6 +135,6 @@ aide à la mise en forme. Écrivez-nous à
 [contact@epitranquille.com](mailto:contact@epitranquille.com) pour être
 accompagné·e.
 
-*Ce modèle est fourni à titre indicatif et ne remplace pas les textes
+_Ce modèle est fourni à titre indicatif et ne remplace pas les textes
 réglementaires en vigueur, la norme NF S72-701, les notices des fabricants
-ni les recommandations de votre fédération ou syndicat professionnel.*
+ni les recommandations de votre fédération ou syndicat professionnel._

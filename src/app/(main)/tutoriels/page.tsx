@@ -5,7 +5,7 @@ import { CallToAction } from '@/components/CallToAction'
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
 import { TutorialsBrowser } from '@/components/TutorialsBrowser'
-import { SITE_URL, breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, pageMetadata, SITE_URL } from '@/lib/seo'
 import {
   type Platform,
   type Tutorial,
@@ -16,14 +16,13 @@ import {
   youtubeChannelUrl,
 } from '@/lib/tutorials'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Tutoriels vidéo',
   description:
     "Tutoriels vidéo pour prendre en main EPI Tranquille sur le web et sur l'application mobile : créer votre parc, ajouter vos EPI, faire vos contrôles, puis aller plus loin.",
-  alternates: {
-    canonical: '/tutoriels',
-  },
-}
+  path: '/tutoriels',
+  ownCover: true,
+})
 
 // Liste des vidéos : chaque élément renvoie vers la page de la vidéo, qui
 // porte les données VideoObject complètes (src/app/(main)/tutoriels/[slug]).

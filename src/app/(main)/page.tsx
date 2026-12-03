@@ -14,12 +14,13 @@ import screenshotMobileRegistre from '@/images/mobile/registre.jpg'
 import screenshotWebDetail from '@/images/screenshots/detail.jpeg'
 import screenshotWebTableauDeBord from '@/images/screenshots/tableau_de_bord.jpeg'
 import {
-  ORGANIZATION_ID,
-  SITE_URL,
-  WEBSITE_ID,
-  WEB_APP_ID,
   appRating,
+  ORGANIZATION_ID,
   organizationSchema,
+  pageMetadata,
+  SITE_URL,
+  WEB_APP_ID,
+  WEBSITE_ID,
 } from '@/lib/seo'
 import { type Metadata } from 'next'
 import {
@@ -30,17 +31,14 @@ import {
   type WithContext,
 } from 'schema-dts'
 
-export const metadata: Metadata = {
-  title: {
-    absolute:
-      'EPI Tranquille — Registre EPI escalade, canyoning, alpinisme, spéléo et via ferrata',
-  },
+export const metadata: Metadata = pageMetadata({
+  title:
+    'EPI Tranquille — Registre EPI escalade, canyoning, alpinisme, spéléo et via ferrata',
   description:
     "Le registre EPI sur mesure des pros de l'escalade, du canyoning, de l'alpinisme, de la spéléologie et de la via ferrata : moniteur·rices BE, DEJEPS, CQP, guides, clubs, salles d'escalade, collectivités, SUAPS et secours en montagne. Conçu selon la norme NF S72-701. Essai gratuit, web et mobile.",
-  alternates: {
-    canonical: '/',
-  },
-}
+  path: '/',
+  absoluteTitle: true,
+})
 
 const description =
   "Registre EPI numérique pour l'escalade, le canyoning, l'alpinisme, la spéléologie et la via ferrata : base de données de produits, durée de vie et date de mise au rebut calculées, contrôles périodiques (unitaires ou par lot), alertes, prêts et sorties, export PDF du registre. Conçu selon la norme NF S72-701."

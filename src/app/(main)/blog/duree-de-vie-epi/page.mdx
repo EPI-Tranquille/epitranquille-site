@@ -1,5 +1,6 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import { articleOpenGraph } from '@/lib/articles'
+import { pageMetadata } from '@/lib/seo'
 
 export const article = {
   title:
@@ -10,15 +11,14 @@ export const article = {
   date: '2026-10-28',
 }
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Durée de vie des EPI : calcul, textile, métal et réforme',
   description:
     "Quelle est la durée de vie d'un EPI d'escalade, de canyoning ou de spéléo ? Textile, plastique, métal, date de fabrication, stockage, chute : comment la calculer et quand réformer.",
-  alternates: {
-    canonical: '/blog/duree-de-vie-epi',
-  },
+  path: '/blog/duree-de-vie-epi',
+  ownCover: true,
   openGraph: articleOpenGraph(article),
-}
+})
 
 export default (props) => (
   <ArticleLayout article={article} slug="duree-de-vie-epi" {...props} />
@@ -121,6 +121,6 @@ consignés dans la fiche de vie de l'EPI.
 
 Pour aller plus loin, lisez notre guide sur la [gestion et le contrôle des EPI](/blog/gestion-controle-epi) et notre article [pourquoi le registre EPI est obligatoire](/blog/pourquoi-registre-epi-obligatoire).
 
-*Ce contenu est fourni à titre informatif et ne remplace ni la notice du
+_Ce contenu est fourni à titre informatif et ne remplace ni la notice du
 fabricant, ni les textes réglementaires en vigueur, ni les recommandations
-de votre fédération ou syndicat professionnel.*
+de votre fédération ou syndicat professionnel._

@@ -1,5 +1,6 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import { articleOpenGraph } from '@/lib/articles'
+import { pageMetadata } from '@/lib/seo'
 
 export const article = {
   title:
@@ -10,15 +11,14 @@ export const article = {
   date: '2026-10-28',
 }
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Gestion des EPI : contrôles, fiche de vie et registre',
   description:
-    "Guide pratique de la gestion des EPI pour moniteur·rices, clubs et structures : identification, fiche de vie, contrôle périodique, points à vérifier, statuts, prêts et registre EPI.",
-  alternates: {
-    canonical: '/blog/gestion-controle-epi',
-  },
+    'Guide pratique de la gestion des EPI pour moniteur·rices, clubs et structures : identification, fiche de vie, contrôle périodique, points à vérifier, statuts, prêts et registre EPI.',
+  path: '/blog/gestion-controle-epi',
+  ownCover: true,
   openGraph: articleOpenGraph(article),
-}
+})
 
 export default (props) => (
   <ArticleLayout article={article} slug="gestion-controle-epi" {...props} />
@@ -121,6 +121,6 @@ passer leurs soirées :
 La formule Basique est gratuite jusqu'à 50 EPI. Découvrez aussi nos [tutoriels vidéo](/tutoriels) pour prendre l'application
 en main.
 
-*Ce contenu est fourni à titre informatif et ne remplace ni la notice du
+_Ce contenu est fourni à titre informatif et ne remplace ni la notice du
 fabricant, ni les textes réglementaires en vigueur, ni les recommandations
-de votre fédération ou syndicat professionnel.*
+de votre fédération ou syndicat professionnel._
