@@ -2,15 +2,16 @@ import { ArticleLayout } from '@/components/ArticleLayout'
 import { articleOpenGraph } from '@/lib/articles'
 
 export const article = {
-  title: "Passer d'un fichier Excel à un registre numérique en 5 minutes",
+  title: 'Modèle de registre EPI Excel gratuit, et comment passer au numérique',
   description:
-    "Vous gérez déjà votre registre EPI sur un fichier Excel ? Voici comment le retrouver dans EPI Tranquille en quelques minutes, sans ressaisir vos données à la main.",
+    "Téléchargez gratuitement notre modèle de registre EPI au format Excel : une ligne par EPI, colonnes expliquées, contrôles et états. Remplissez-le, puis importez-le tel quel dans EPI Tranquille.",
   author: 'EPI Tranquille',
   date: '2026-09-08',
+  updated: '2026-12-03',
 }
 
 export const metadata = {
-  title: article.title,
+  title: 'Modèle de registre EPI Excel gratuit à télécharger',
   description: article.description,
   alternates: {
     canonical: '/blog/import-excel-vers-registre-numerique',
@@ -26,36 +27,114 @@ export default (props) => (
   />
 )
 
-L'une des craintes les plus fréquentes quand on change d'outil, c'est de
-devoir tout ressaisir à la main. Avec un registre qui compte parfois des
-dizaines, voire des centaines d'EPI, cela peut suffire à repousser le
-changement indéfiniment — même quand le tableur Excel montre ses limites.
+**En bref :** voici un modèle de registre EPI gratuit au format Excel
+(.xlsx), conçu pour l'escalade, le canyoning, l'alpinisme, la spéléologie et
+la via ferrata. Une ligne par EPI, chaque colonne expliquée, les contrôles
+passés et l'état de chaque équipement. C'est aussi le modèle d'import
+d'EPI Tranquille : une fois rempli, il s'importe tel quel dans
+l'application.
 
-C'est pour ça que l'import d'un registre existant fait partie des
-fonctionnalités disponibles dès la formule Indépendant.
+**[Télécharger le modèle de registre EPI (Excel, gratuit)](/modele-registre-epi.xlsx)**
 
-## Ce qu'il faut préparer
+Aucune inscription n'est nécessaire pour le télécharger. Il s'ouvre avec
+Excel, LibreOffice, Numbers ou Google Sheets.
 
-Pour que l'import se passe sans accroc, votre fichier doit respecter
-quelques règles de format simples : une ligne par EPI, des colonnes
-identifiables (modèle, fabricant, numéro de série, date de mise en
-service...). Si votre registre actuel est déjà structuré de cette façon,
-l'import se fait en quelques minutes.
+## Ce que contient le modèle
 
-## Et si mon fichier n'est pas au bon format ?
+Le fichier comporte trois onglets :
 
-Pas de panique. Notre équipe est disponible par e-mail pour vous accompagner
-sur l'import, et les formules Premium et Entreprise incluent une aide
-dédiée à la mise en forme de votre fichier avant import.
+- **Registre EPI** : le registre lui-même, une ligne par EPI à partir de la
+  ligne 4. La ligne 3, en vert, est un exemple rempli (un casque Petzl
+  Panga).
+- **Description des colonnes** : pour chaque colonne, ce qu'il faut y
+  mettre, le format attendu et un exemple.
+- **Fabricants et catégories** : les listes proposées dans les menus
+  déroulants (fabricants, catégories d'EPI, durée de vie par défaut) et la
+  signification de chaque état.
 
-## Après l'import
+## Les colonnes à remplir
 
-Une fois votre registre importé, vous retrouvez l'ensemble de vos EPI dans
-l'application, avec la possibilité de compléter les informations
-manquantes, de paramétrer vos alertes de contrôle et d'inviter d'autres
-utilisateurs à gérer le parc avec vous.
+Les colonnes en orange sont obligatoires, les colonnes en bleu facultatives.
 
-Envie de tester avec votre propre fichier ?
-[Créez un compte gratuitement](https://app.epitranquille.com/signup/) et
-contactez-nous à [contact@epitranquille.com](mailto:contact@epitranquille.com)
-pour être accompagné·e sur votre import.
+**Obligatoires**
+
+- **Modèle** : le nom du modèle, tel qu'écrit sur l'EPI ou sa notice.
+- **Fabricant** : la marque (« Fabricant inconnu » si vous ne la connaissez
+  pas).
+- **Catégorie** : harnais, casques, cordes, longes, mousquetons,
+  descendeurs…
+- **Date de fabrication** : indiquée sur l'EPI, au jour, au mois ou à
+  l'année près.
+
+**Facultatives mais fortement recommandées**
+
+- **Identifiant** : votre numéro interne (gravure, étiquette, numéro
+  peint), unique dans le parc.
+- **N° de série** : le numéro individuel du fabricant. À ne pas confondre
+  avec le **n° de lot**, commun à toute une fabrication, qui a sa propre
+  colonne.
+- **Durée de vie (ans)** et **date de mise au rebut** : la durée donnée par
+  le fabricant, ou « Illimitée » pour le matériel métallique qui n'en a pas.
+- **Date de prochain contrôle** et **État** : valide, à surveiller, à
+  réparer, à réformer, réformé ou disparu.
+
+Les autres colonnes (dates d'achat et de première utilisation, emplacement
+du marquage, couleur, taille, longueur et diamètre des cordes, lieu
+d'achat, commentaires) complètent la fiche de vie de chaque EPI.
+
+## Trois règles pour un registre fiable
+
+1. **Une ligne par EPI.** Seule exception : plusieurs EPI strictement
+   identiques et sans numéro individuel peuvent partager une ligne, avec la
+   colonne « Quantité ». Dès que chaque unité a son propre numéro, faites
+   une ligne par EPI.
+2. **N'inventez aucune valeur.** Une cellule vide vaut mieux qu'une date
+   approximative présentée comme exacte. Pour une date incomplète, écrivez
+   seulement le mois et l'année (03/2022) ou l'année (2022).
+3. **Gardez la trace des contrôles.** Chaque contrôle périodique occupe un
+   bloc de quatre colonnes : date, résultat, contrôleur, observations.
+   Ajoutez un bloc « contrôle 3 », « contrôle 4 »… au fil des contrôles.
+
+Pour savoir quoi vérifier lors de ces contrôles, lisez notre
+[guide de la gestion et du contrôle des EPI](/blog/gestion-controle-epi).
+Pour fixer les dates de mise au rebut, voyez notre article sur la
+[durée de vie des EPI](/blog/duree-de-vie-epi).
+
+## Les limites d'un registre sur Excel
+
+Un tableur est un bon point de départ, et ce modèle suffit pour un petit
+parc. Les limites apparaissent quand le parc grandit ou que plusieurs
+personnes s'en servent :
+
+- personne n'est prévenu quand un contrôle arrive à échéance ou qu'un EPI
+  atteint sa date de mise au rebut ;
+- les versions du fichier se multiplient entre le bureau, le local du club
+  et les ordinateurs de chacun ;
+- sur le terrain, au pied de la falaise ou du canyon, le fichier est
+  difficile à consulter et à mettre à jour ;
+- chaque nouvel EPI doit être saisi à la main, notice et durée de vie
+  comprises.
+
+## Passer du modèle Excel à un registre numérique
+
+Ce modèle est celui qu'utilise EPI Tranquille pour l'import : vous n'avez
+rien à reformater.
+
+1. [Créez un compte](https://app.epitranquille.com/signup/) et un parc.
+2. Dans l'application web, ouvrez l'import et déposez votre fichier rempli.
+   Les onglets d'aide et la ligne d'exemple sont ignorés automatiquement.
+3. Vérifiez et corrigez chaque ligne avant de valider : chaque EPI est
+   rapproché d'un produit de notre base (photo, notice, durée de vie).
+4. Paramétrez vos alertes de contrôle et invitez les autres personnes qui
+   gèrent le parc.
+
+L'import est disponible dès la formule Indépendant. Votre registre actuel
+n'a pas la même forme que le modèle ? L'application accepte aussi d'autres
+fichiers Excel et CSV, et les formules Premium et Entreprise incluent une
+aide à la mise en forme. Écrivez-nous à
+[contact@epitranquille.com](mailto:contact@epitranquille.com) pour être
+accompagné·e.
+
+*Ce modèle est fourni à titre indicatif et ne remplace pas les textes
+réglementaires en vigueur, la norme NF S72-701, les notices des fabricants
+ni les recommandations de votre fédération ou syndicat professionnel.*
