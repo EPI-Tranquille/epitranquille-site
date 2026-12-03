@@ -18,12 +18,18 @@ const nextConfig = {
           '/?utm_source=sticker&utm_medium=qrcode&utm_campaign=onboarding',
         permanent: false,
       },
-      // URL imprimée dans le QR code du flyer de présentation (dépôt
-      // epitranquille-com, flyers/presentation) : mêmes règles que ci-dessus.
+      // Une adresse par support imprimé, pour distinguer leurs visites dans
+      // PostHog. Mêmes règles que ci-dessus une fois l'adresse imprimée.
       {
-        source: '/flyer',
+        source: '/onboarding-sticker',
         destination:
-          '/?utm_source=flyer&utm_medium=qrcode&utm_campaign=presentation',
+          '/?utm_source=sticker&utm_medium=qrcode&utm_campaign=onboarding',
+        permanent: false,
+      },
+      {
+        source: '/onboarding-flyer',
+        destination:
+          '/?utm_source=flyer&utm_medium=qrcode&utm_campaign=onboarding',
         permanent: false,
       },
     ]
