@@ -29,8 +29,7 @@ export const WEB_APP_ID = `${SITE_URL}/#webapp`
  * Instagram…) dès qu'il existe.
  */
 export const instagramUrl = 'https://www.instagram.com/epi.tranquille/'
-export const facebookUrl =
-  'https://www.facebook.com/profile.php?id=61596794115689'
+export const facebookUrl = 'https://www.facebook.com/app.epi.tranquille/'
 /** Fiche Google Business Profile (identifiant Knowledge Graph). */
 export const googleBusinessProfileUrl =
   'https://www.google.com/search?kgmid=/g/11z_x348vv'
