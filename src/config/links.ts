@@ -24,9 +24,10 @@ export const normeNfS72701Url =
  * Compte WhatsApp Business d'EPI Tranquille (ligne dédiée, réponses du lundi
  * au jeudi matin). `whatsappUrl` ouvre une discussion avec un message
  * pré-rempli ; le profil, le message d'accueil et le catalogue sont décrits
- * dans le dépôt de communication (`whatsapp/README.md`).
+ * dans le dépôt de communication (`whatsapp/README.md`). Le numéro n'est pas
+ * affiché sur le site : on passe par ce lien ou par le QR code du pied de page
+ * (`src/images/whatsapp-qr.svg`, qui encode https://wa.me/33687591214).
  */
-export const whatsappNumber = '+33 6 87 59 12 14'
 export const whatsappUrl = `https://wa.me/33687591214?text=${encodeURIComponent(
   "Bonjour, j'ai une question sur EPI Tranquille",
 )}`

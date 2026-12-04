@@ -1,8 +1,9 @@
 import logo from '@/images/logos/logo_nobg_primary.svg'
+import whatsappQr from '@/images/whatsapp-qr.svg'
 import Image from 'next/image'
 
 import { Container } from '@/components/Container'
-import { whatsappNumber, whatsappUrl } from '@/config/links'
+import { whatsappUrl } from '@/config/links'
 import { partners } from '@/lib/partners'
 import { facebookUrl, instagramUrl } from '@/lib/seo'
 import { youtubeChannelUrl } from '@/lib/tutorials'
@@ -101,27 +102,40 @@ export default function Footer() {
       <Container>
         <div className="mx-auto px-6 pt-16 pb-8 sm:pt-24 lg:px-8 lg:pt-24">
           <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-            <div className="flex items-center text-gray-900">
-              <Image src={logo} alt="" className="h-10 w-auto" />
+            <div className="flex flex-wrap items-center gap-6 text-gray-900">
+              <div className="flex items-center">
+                <Image src={logo} alt="" className="h-10 w-auto" />
 
-              <div className="ml-4">
-                <p className="text-base font-semibold">EPI Tranquille</p>
-                <p className="mt-0.5 text-sm">Gérez vos EPI simplement.</p>
-                <a
-                  href="mailto:contact@epitranquille.com"
-                  className="text-sm text-blue-500 underline"
-                >
-                  contact@epitranquille.com
-                </a>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-sm text-blue-500 underline"
-                >
-                  WhatsApp : {whatsappNumber}
-                </a>
+                <div className="ml-4">
+                  <p className="text-base font-semibold">EPI Tranquille</p>
+                  <p className="mt-0.5 text-sm">Gérez vos EPI simplement.</p>
+                  <a
+                    href="mailto:contact@epitranquille.com"
+                    className="text-sm text-blue-500 underline"
+                  >
+                    contact@epitranquille.com
+                  </a>
+                </div>
               </div>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-xs text-gray-600 hover:text-gray-900"
+              >
+                <Image
+                  src={whatsappQr}
+                  alt="QR code pour nous écrire sur WhatsApp"
+                  className="h-20 w-20 rounded-md border border-gray-200"
+                />
+                <span>
+                  Scannez pour
+                  <br />
+                  nous écrire
+                  <br />
+                  sur WhatsApp
+                </span>
+              </a>
             </div>
             <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
               <div className="md:grid md:grid-cols-2 md:gap-8">
