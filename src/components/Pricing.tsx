@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { Logomark } from '@/components/Logo'
+import { whatsappUrl } from '@/config/links'
 
 const plans = [
   {
@@ -360,15 +361,26 @@ export default function Pricing() {
             d'EPI mais pas forcément autant de parcs ou d'utilisateurs ? Pas de
             problème nous pouvons faire une offre sur mesure pour vous.
           </p>
-          <Button
-            href="mailto:contact@epitranquille.com"
-            color="gray"
-            size="lg"
-            className="mt-6"
-            aria-label="Demander un devis"
-          >
-            Demander un devis
-          </Button>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <Button
+              href="mailto:contact@epitranquille.com"
+              color="gray"
+              size="lg"
+              aria-label="Demander un devis"
+            >
+              Demander un devis
+            </Button>
+            <Button
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outline"
+              color="gray"
+              size="lg"
+            >
+              Nous écrire sur WhatsApp
+            </Button>
+          </div>
         </div>
       </Container>
     </section>

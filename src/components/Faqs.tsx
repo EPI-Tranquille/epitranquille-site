@@ -6,6 +6,7 @@ import {
 import { type FAQPage, type WithContext } from 'schema-dts'
 
 import { Container } from '@/components/Container'
+import { whatsappUrl } from '@/config/links'
 
 export interface Faq {
   question: string
@@ -143,6 +144,15 @@ export function Faqs({ items = faqs }: { items?: Faq[] }) {
               className="text-gray-900 underline"
             >
               nous contacter
+            </a>{' '}
+            par e-mail ou{' '}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-900 underline"
+            >
+              sur WhatsApp
             </a>
             .
           </p>
