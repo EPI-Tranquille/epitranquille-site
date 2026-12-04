@@ -18,7 +18,7 @@ function BackgroundIllustration(props: React.ComponentPropsWithoutRef<'div'>) {
         viewBox="0 0 1026 1026"
         fill="none"
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full animate-spin-slow"
+        className="animate-spin-slow absolute inset-0 h-full w-full"
       >
         <path
           d="M1025 513c0 282.77-229.23 512-512 512S1 795.77 1 513 230.23 1 513 1s512 229.23 512 512Z"
@@ -48,7 +48,7 @@ function BackgroundIllustration(props: React.ComponentPropsWithoutRef<'div'>) {
         viewBox="0 0 1026 1026"
         fill="none"
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full animate-spin-reverse-slower"
+        className="animate-spin-reverse-slower absolute inset-0 h-full w-full"
       >
         <path
           d="M913 513c0 220.914-179.086 400-400 400S113 733.914 113 513s179.086-400 400-400 400 179.086 400 400Z"
@@ -144,10 +144,14 @@ export function Hero() {
         <div className="lg:grid lg:grid-cols-12 lg:gap-x-8 lg:gap-y-20">
           <div className="relative z-10 mx-auto max-w-2xl lg:col-span-7 lg:max-w-none lg:pt-6 xl:col-span-6">
             <h1 className="text-4xl font-medium tracking-tight text-gray-900">
+              <span className="text-primary mb-3 block text-base font-semibold tracking-normal">
+                Registre EPI et gestion des EPI
+              </span>
               Gérez vos EPI simplement.
             </h1>
             <p className="mt-6 text-lg text-gray-600">
-              Enfin une solution simple et rapide pour gérer ses parcs EPI.
+              Enfin un logiciel de gestion des EPI simple et rapide : votre
+              registre EPI toujours à jour, sur le web et sur mobile.
               <br />
               Conçu spécifiquement pour les moniteur·rices d'escalade, de
               canyoning, de spéléo, de via ferrata ou de grimpe d'arbres, les
@@ -177,9 +181,9 @@ export function Hero() {
             </Link>
             <Link
               href="/snapec"
-              className="group mt-8 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 py-2 pl-3 pr-4 text-sm text-green-900 transition-colors hover:bg-primary/15"
+              className="group border-primary/25 bg-primary/10 hover:bg-primary/15 mt-8 inline-flex items-center gap-2 rounded-full border py-2 pr-4 pl-3 text-sm text-green-900 transition-colors"
             >
-              <BoltIcon className="h-4 w-4 flex-none text-primary" />
+              <BoltIcon className="text-primary h-4 w-4 flex-none" />
               <span>
                 <span className="font-semibold">Vous êtes au SNAPEC ?</span>{' '}
                 Bénéficiez d'un compte gratuitement
@@ -188,8 +192,8 @@ export function Hero() {
             </Link>
           </div>
           <div className="relative mt-10 sm:mt-20 lg:col-span-5 lg:row-span-2 lg:mt-0 xl:col-span-6">
-            <BackgroundIllustration className="absolute left-1/2 top-4 h-[1026px] w-[1026px] -translate-x-1/3 stroke-gray-300/70 mask-[linear-gradient(to_bottom,white_20%,transparent_75%)] sm:top-16 sm:-translate-x-1/2 lg:-top-16 lg:ml-12 xl:-top-14 xl:ml-0" />
-            <div className="-mx-4 h-[448px] px-9 mask-[linear-gradient(to_bottom,white_60%,transparent)] sm:mx-0 lg:absolute lg:-inset-x-10 lg:-bottom-20 lg:-top-10 lg:h-auto lg:px-0 lg:pt-10 xl:-bottom-32">
+            <BackgroundIllustration className="absolute top-4 left-1/2 h-[1026px] w-[1026px] -translate-x-1/3 mask-[linear-gradient(to_bottom,white_20%,transparent_75%)] stroke-gray-300/70 sm:top-16 sm:-translate-x-1/2 lg:-top-16 lg:ml-12 xl:-top-14 xl:ml-0" />
+            <div className="-mx-4 h-[448px] mask-[linear-gradient(to_bottom,white_60%,transparent)] px-9 sm:mx-0 lg:absolute lg:-inset-x-10 lg:-top-10 lg:-bottom-20 lg:h-auto lg:px-0 lg:pt-10 xl:-bottom-32">
               <PhoneFrame className="mx-auto max-w-[366px]" priority>
                 <Image
                   src={screenshotHero}

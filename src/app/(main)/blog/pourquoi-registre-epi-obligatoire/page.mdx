@@ -3,18 +3,18 @@ import { articleOpenGraph } from '@/lib/articles'
 import { pageMetadata } from '@/lib/seo'
 
 export const article = {
-  title:
-    'Pourquoi le registre EPI est obligatoire et comment le tenir à jour sans perdre de temps',
+  title: 'Registre EPI : définition, obligations, contenu et modèle gratuit',
   description:
-    "Registre EPI, contrôle annuel, traçabilité : un rappel des obligations qui encadrent la pratique professionnelle de l'escalade, du canyoning, de la spéléologie et des sports de montagne, et des méthodes pour les tenir à jour sans y passer vos soirées.",
+    "Qu'est-ce qu'un registre EPI, qui doit le tenir, que doit-il contenir et comment le tenir à jour ? Le guide pour les pros et structures de l'escalade, du canyoning, de l'alpinisme, de la spéléologie et de la via ferrata.",
   author: 'EPI Tranquille',
   date: '2026-08-01',
+  updated: '2026-12-04',
 }
 
 export const metadata = pageMetadata({
-  title: 'Pourquoi le registre EPI est obligatoire',
+  title: 'Registre EPI : obligations, contenu et modèle gratuit',
   description:
-    "Registre EPI, contrôle annuel, traçabilité : un rappel des obligations qui encadrent la pratique professionnelle de l'escalade, du canyoning et de la spéléologie, et des méthodes pour le tenir à jour sans y passer vos soirées.",
+    "Registre EPI : définition, obligations (Code du travail, norme NF S72-701), informations à y consigner, contrôle annuel, Excel ou logiciel, et modèle de registre EPI gratuit à télécharger.",
   path: '/blog/pourquoi-registre-epi-obligatoire',
   ownCover: true,
   openGraph: articleOpenGraph(article),
@@ -28,55 +28,140 @@ export default (props) => (
   />
 )
 
-Que vous soyez moniteur·rice indépendant·e, salarié·e d'un club ou responsable
-d'une structure d'escalade, de canyoning, de spéléologie ou de via ferrata,
-une règle revient systématiquement dans votre pratique professionnelle : les
-équipements de protection individuelle (EPI) que vous utilisez doivent être
-suivis, contrôlés et tracés dans le temps.
+**En bref :** le registre EPI est le document qui recense tous les
+équipements de protection individuelle d'un parc, avec pour chacun son
+identification, sa durée de vie, l'historique de ses contrôles et son état.
+Pour les EPI contre les chutes de hauteur (baudriers, longes, cordes,
+connecteurs…), le Code du travail impose une vérification au moins tous les
+douze mois et la consignation du résultat. Pour une structure ou un·e
+moniteur·rice, c'est aussi la preuve, en cas d'accident, que le matériel
+était suivi et en bon état.
 
-## Ce que recouvre un registre EPI
+**[Télécharger le modèle de registre EPI (Excel, gratuit)](/modele-registre-epi.xlsx)**
 
-Un registre EPI recense, pour chaque équipement (baudrier, corde,
-mousqueton, casque, longe...) :
+## Qu'est-ce qu'un registre EPI ?
 
-- ses informations d'identification (modèle, fabricant, numéro de série) ;
-- sa date de mise en service et sa durée de vie théorique ;
-- l'historique de ses contrôles (date, résultat, commentaires) ;
-- son statut actuel (valide, à surveiller, réformé).
+Un registre EPI (registre des équipements de protection individuelle) est
+la liste à jour de tous les EPI d'un parc, une entrée par équipement. Il
+rassemble les **fiches de vie** de chaque EPI et permet de savoir à tout
+moment :
 
-Ce suivi n'est pas une formalité administrative de plus : c'est ce qui vous
-permet de garantir, à vous comme à vos pratiquant·es, que le matériel utilisé
-est sûr. C'est aussi ce que vous devez pouvoir présenter en cas de contrôle,
-d'audit ou de sinistre.
+- quels EPI sont en service, à surveiller, en réparation ou réformés ;
+- quand chaque EPI doit être contrôlé ;
+- quand chaque EPI atteint sa date de mise au rebut ;
+- qui a contrôlé quoi, quand, et avec quel résultat.
 
-## Pourquoi le tableur Excel montre vite ses limites
+En escalade, canyoning, alpinisme, spéléologie ou via ferrata, il concerne
+surtout les baudriers, casques, cordes, longes, sangles, mousquetons,
+descendeurs, bloqueurs, poulies et systèmes d'assurage.
 
-Beaucoup de professionnel·les démarrent avec un fichier Excel, ce qui est
-tout à fait raisonnable au départ. Le problème apparaît quand le parc grandit
-ou que plusieurs personnes doivent y accéder :
+## Le registre EPI est-il obligatoire ?
 
-- la saisie de nouveaux EPI est fastidieuse
-- il est difficile d'avoir une vue d'ensemble
-- le fichier n'est pas très ergonomique
-- on peut facilement faire des erreurs
-- personne n'est prévenu automatiquement qu'un contrôle arrive à échéance ou un EPI a expiration ;
-- le fichier n'est pas accessible facilement sur le terrain.
+### Pour les structures qui emploient des salarié·es
 
-## Ce qui change avec un outil dédié
+Le Code du travail (articles R4323-99 à R4323-103) prévoit que certains EPI
+font l'objet de **vérifications générales périodiques**. L'arrêté du
+19 mars 1993 en fixe la liste, dans laquelle figurent les **systèmes de
+protection individuelle contre les chutes de hauteur** : une vérification
+doit avoir été réalisée **depuis moins de douze mois** au moment de leur
+utilisation, y compris pour le matériel en stock.
 
-L'idée derrière EPI Tranquille est simple : garder la rigueur d'un registre
-EPI complet, sans la charge de le maintenir à la main. Concrètement, cela
-veut dire ajouter un EPI en quelques clics depuis une base de données,
-recevoir une alerte automatique avant qu'un contrôle ou une expiration
-n'arrive, et pouvoir exporter votre registre en PDF à tout moment.
+Ces vérifications sont faites par une personne qualifiée, interne ou
+externe à la structure, et leur résultat est consigné dans le **registre de
+sécurité**. Les clubs et salles avec salarié·es, les bases de loisirs, les
+collectivités ou les organismes de formation sont concernés pour le
+matériel utilisé par leur personnel.
 
-Si vous avez déjà un registre sur Excel, vous n'avez pas besoin de repartir
-de zéro : il peut être importé directement dans l'application !
+### Pour les moniteur·rices indépendant·es et le matériel prêté au public
 
-Vous partez de zéro ? Téléchargez notre
-[modèle de registre EPI Excel gratuit](/blog/import-excel-vers-registre-numerique) :
-il vous servira de registre en attendant, et s'importe tel quel dans
-l'application.
+Un·e indépendant·e n'est pas son propre employeur, mais reste responsable
+de la sécurité des personnes qu'il ou elle encadre et du matériel qui leur
+est confié. En cas d'accident, l'assureur, l'enquête ou le juge chercheront
+à savoir si le matériel était adapté, contrôlé et dans sa durée de vie. Le
+registre EPI est le moyen le plus simple de le démontrer. Le SNAPEC
+propose d'ailleurs à ses adhérent·es un espace « Gestion de mes EPI » dans
+son extranet.
+
+### La norme NF S72-701
+
+La norme NF S72-701 (2008) décrit la gestion des EPI d'escalade,
+d'alpinisme, de spéléologie et des activités utilisant les mêmes
+techniques : identification de chaque EPI, fiche de vie, contrôles
+périodiques et suivi des prêts. Son application est volontaire, mais elle
+sert de référence à la profession et, en cas de litige, de base pour
+apprécier si le matériel était correctement géré.
+
+## Que doit contenir un registre EPI ?
+
+Pour chaque EPI, le registre doit au minimum permettre de retrouver :
+
+1. **L'identification** : fabricant, modèle, catégorie, numéro de série ou
+   de lot, et votre identifiant interne si le fabricant n'en fournit pas.
+2. **Les dates clés** : fabrication, achat, première utilisation.
+3. **La durée de vie** donnée par le fabricant et la **date de mise au
+   rebut** qui en découle (voir notre guide sur la
+   [durée de vie des EPI](/blog/duree-de-vie-epi)).
+4. **L'historique des contrôles** : date, résultat, nom de la personne qui
+   a contrôlé, observations.
+5. **Les événements marquants** : chute importante, choc, contact avec un
+   produit chimique, réparation.
+6. **L'état actuel** : valide, à surveiller, à réparer, réformé ou disparu.
+7. **La notice du fabricant**, ou l'endroit où la retrouver.
+
+Pour un club ou une structure qui prête du matériel, il est utile d'y
+ajouter le **suivi des prêts et des sorties** : qui a emporté quel EPI et
+quand.
+
+## Comment tenir son registre EPI à jour
+
+Un registre n'a de valeur que s'il est à jour. En pratique :
+
+- **ajoutez chaque nouvel EPI dès sa réception**, avant sa première
+  utilisation ;
+- **contrôlez chaque EPI au moins une fois par an**, et plus souvent pour
+  le matériel très sollicité (initiation, location, parcs aventure), en
+  suivant la notice du fabricant ;
+- **notez tout de suite** les incidents et les réformes, plutôt qu'en fin
+  de saison ;
+- **gardez une seule version** du registre, accessible à toutes les
+  personnes qui gèrent le parc ;
+- **conservez l'historique** des EPI réformés : il fait partie de la
+  traçabilité.
+
+Les points à vérifier lors des contrôles (textiles, métal, casques) et les
+statuts à attribuer sont détaillés dans notre
+[guide de la gestion des EPI](/blog/gestion-controle-epi).
+
+## Registre EPI papier, Excel ou logiciel ?
+
+**Le papier ou le classeur** fonctionne pour quelques EPI, mais il est
+difficile à consulter, à dupliquer et à présenter proprement.
+
+**Le tableur Excel** est un bon point de départ pour un petit parc. Notre
+[modèle de registre EPI Excel gratuit](/blog/import-excel-vers-registre-numerique)
+contient toutes les colonnes utiles et peut servir de registre tel quel.
+Ses limites apparaissent quand le parc grandit : personne n'est prévenu des
+contrôles à faire ou des EPI en fin de vie, les versions du fichier se
+multiplient, et il est peu pratique sur le terrain.
+
+**Un logiciel de registre EPI** garde la même rigueur sans le travail de
+mise à jour à la main. C'est l'idée d'[EPI Tranquille](/), conçu par un
+moniteur d'escalade pour les pros et structures de l'escalade, du
+canyoning, de l'alpinisme, de la spéléologie et de la via ferrata :
+
+- ajout des EPI depuis une base de données de produits (photo, notice,
+  durée de vie) et scan du numéro de série, du QR code ou du datamatrix ;
+- date de mise au rebut calculée automatiquement ;
+- contrôles unitaires ou par lot, sur le web ou sur mobile, même hors
+  connexion ;
+- alertes avant les contrôles et avant l'expiration des EPI ;
+- gestion des prêts et des sorties ;
+- registre exportable en PDF à tout moment, à présenter en cas de contrôle
+  ou d'audit.
+
+Vous avez déjà un registre sur Excel ? Il peut être importé directement
+dans l'application. La formule Basique est gratuite jusqu'à 50 EPI, et le
+registre est gratuit pour les adhérent·es du [SNAPEC](/snapec).
 
 _Ce contenu est fourni à titre informatif et ne remplace pas les textes
 réglementaires en vigueur ni les recommandations de votre fédération ou
