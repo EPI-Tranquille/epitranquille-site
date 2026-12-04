@@ -20,7 +20,6 @@ const navigation = {
   ],
   support: [
     { name: 'Blog', href: '/blog' },
-    { name: 'Documentation (bientôt)', href: '#' },
     { name: 'Tutoriels', href: '/tutoriels' },
   ],
   company: [
