@@ -22,6 +22,7 @@ export async function GET() {
 - Fonctionnalités : base de données de produits EPI pour pré-remplir les fiches, scan du numéro de série / QR code / datamatrix, identification par photo, fiche de vie, durée de vie et date de mise au rebut théorique calculées, contrôles périodiques unitaires ou par lot (statuts valide, à surveiller, à réparer, réformé, disparu), alertes avant contrôle et avant expiration, gestion des prêts et des sorties, plusieurs parcs et plusieurs utilisateurs, import Excel, export PDF du registre, mode hors connexion sur mobile.
 - Tarifs (par mois, -10 % en annuel) : Basique gratuit sans limite de durée (50 EPI, 1 parc) ; Indépendant 5 € (250 EPI, 2 parcs) ; Premium 13 € (500 EPI, 5 parcs, prêts) ; Entreprise 50 € (2000 EPI, parcs illimités, support prioritaire). Offre sur mesure sur demande.
 - Partenariat SNAPEC : registre EPI gratuit pour les adhérent·es du SNAPEC (Syndicat National des Professionnels de l'Escalade et du Canyoning), jusqu'à 3 parcs, 500 EPI par parc et 3 utilisateurs par parc, activable depuis l'extranet SNAPEC ou par inscription directe.
+- Collaboration avec Guidemate, outil de gestion des activités outdoor pour les pros de l'escalade et de la montagne : Guidemate pour les activités, EPI Tranquille pour le registre EPI.
 - Données hébergées en Europe chez un hébergeur français.
 - Fondée par Samuel Girardin, moniteur d'escalade (DEJEPS), à Champcella (Hautes-Alpes, France).
 - Contact : contact@epitranquille.com — support : support@epitranquille.com
@@ -34,6 +35,7 @@ export async function GET() {
 - [Application Android](${playStoreUrl})
 - [Pour qui ?](${SITE_URL}/pour-qui): publics et usages
 - [SNAPEC](${SITE_URL}/snapec): offre pour les adhérent·es du SNAPEC
+- [Guidemate](${SITE_URL}/guidemate): collaboration avec Guidemate, gestion des activités outdoor
 - [Tutoriels vidéo](${SITE_URL}/tutoriels)
 - [À propos](${SITE_URL}/about)
 - [Instagram](${instagramUrl})
