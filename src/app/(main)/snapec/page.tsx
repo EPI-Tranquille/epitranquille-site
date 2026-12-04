@@ -288,9 +288,9 @@ export default function SnapecPage() {
                 registre sont inclus.
               </p>
               <p>
-                Pour en savoir plus sur vos obligations, lisez notre article{' '}
+                Pour en savoir plus sur vos obligations, lisez notre{' '}
                 <Link href="/blog/pourquoi-registre-epi-obligatoire">
-                  pourquoi le registre EPI est obligatoire
+                  guide du registre EPI
                 </Link>{' '}
                 et notre guide sur la{' '}
                 <Link href="/blog/duree-de-vie-epi">durée de vie des EPI</Link>.

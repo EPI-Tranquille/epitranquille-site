@@ -115,10 +115,20 @@ mentions sur d'autres sites : c'est le levier à privilégier.
     utilisateurs une mention avec lien ;
   - des articles invités dans la presse spécialisée (Grimper, Vertical,
     sites de canyoning et de spéléo).
-- **Une requête = une page** : pour « snapec », la page `/snapec` ; pour
-  « durée de vie epi », l'article dédié ; pour « gestion epi » et
-  « contrôle epi », le guide dédié. Ne pas créer deux pages sur le même
-  sujet, elles se concurrenceraient.
+- **Une requête = une page** (ne pas créer deux pages sur le même sujet,
+  elles se concurrenceraient) :
+
+  | Requête | Page |
+  | --- | --- |
+  | « logiciel registre epi », « logiciel gestion epi » | accueil `/` |
+  | « registre epi », « registre epi obligatoire » | `/blog/pourquoi-registre-epi-obligatoire` (guide de référence, URL d'origine conservée) |
+  | « gestion epi », « gestion des epi », « contrôle epi » | `/blog/gestion-controle-epi` |
+  | « modèle registre epi », « registre epi excel » | `/blog/import-excel-vers-registre-numerique` |
+  | « durée de vie epi » | `/blog/duree-de-vie-epi` |
+  | « snapec » | `/snapec` |
+
+  Les liens internes vers ces pages utilisent la requête comme texte
+  (« registre EPI », « gestion des EPI »…), notamment dans le pied de page.
 - **YouTube** : titres et descriptions des vidéos avec les mots-clés
   (« registre EPI », « contrôle EPI ») et un lien vers la page
   `/tutoriels/...` correspondante en première ligne de description.

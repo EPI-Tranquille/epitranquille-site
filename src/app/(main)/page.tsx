@@ -32,10 +32,9 @@ import {
 } from 'schema-dts'
 
 export const metadata: Metadata = pageMetadata({
-  title:
-    'EPI Tranquille — Registre EPI escalade, canyoning, alpinisme, spéléo et via ferrata',
+  title: 'Registre EPI et logiciel de gestion des EPI | EPI Tranquille',
   description:
-    "Le registre EPI sur mesure des pros de l'escalade, du canyoning, de l'alpinisme, de la spéléologie et de la via ferrata : moniteur·rices BE, DEJEPS, CQP, guides, clubs, salles d'escalade, collectivités, SUAPS et secours en montagne. Conçu selon la norme NF S72-701. Essai gratuit, web et mobile.",
+    "Registre EPI et gestion des EPI sur mesure pour les pros de l'escalade, du canyoning, de l'alpinisme, de la spéléologie et de la via ferrata : moniteur·rices BE, DEJEPS, CQP, guides, clubs, salles d'escalade, collectivités, SUAPS et secours en montagne. Conçu selon la norme NF S72-701. Essai gratuit, web et mobile.",
   path: '/',
   absoluteTitle: true,
 })
