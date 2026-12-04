@@ -1,12 +1,13 @@
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
+import { whatsappNumber, whatsappUrl } from '@/config/links'
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Nous contacter',
   description:
-    'Une question sur EPI Tranquille, votre compte ou un partenariat ? Contactez notre équipe par e-mail, nous vous répondons rapidement.',
+    'Une question sur EPI Tranquille, votre compte ou un partenariat ? Contactez notre équipe par e-mail ou sur WhatsApp, nous vous répondons rapidement.',
   path: '/contact',
 })
 
@@ -25,9 +26,18 @@ export default function ContactPage() {
             className="text-blue-500 underline hover:text-blue-600"
           >
             contact@epitranquille.com
+          </a>
+          , sur WhatsApp au{' '}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-500 underline hover:text-blue-600"
+          >
+            {whatsappNumber}
           </a>{' '}
-          ou bien via le chat en bas à droite, nous répondrons avec plaisir à
-          vos questions !
+          (du lundi au jeudi matin) ou bien via le chat en bas à droite, nous
+          répondrons avec plaisir à vos questions !
         </p>
       </Container>
     </section>

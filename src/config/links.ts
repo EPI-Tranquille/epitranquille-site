@@ -19,3 +19,14 @@ export const playStoreUrl =
 /** Fiche officielle (AFNOR Norm'Info) de la norme NF S72-701 de 2008. */
 export const normeNfS72701Url =
   'https://norminfo.afnor.org/norme/nf-s72-701/mise-a-disposition-dequipements-de-protection-individuelle-pour-activites-physiques-sportives-educatives-et-de-loisirs/81180'
+
+/**
+ * Compte WhatsApp Business d'EPI Tranquille (ligne dédiée, réponses du lundi
+ * au jeudi matin). `whatsappUrl` ouvre une discussion avec un message
+ * pré-rempli ; le profil, le message d'accueil et le catalogue sont décrits
+ * dans le dépôt de communication (`whatsapp/README.md`).
+ */
+export const whatsappNumber = '+33 6 87 59 12 14'
+export const whatsappUrl = `https://wa.me/33687591214?text=${encodeURIComponent(
+  "Bonjour, j'ai une question sur EPI Tranquille",
+)}`
