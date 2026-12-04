@@ -269,7 +269,7 @@ export default function Footer() {
               Outil complémentaire
             </p>
             <p className="mt-3 text-sm text-gray-600">
-              Pour gérer vos activités outdoor (escalade, montagne), découvrez{' '}
+              Pour gérer vos clients et vos journées guidées, découvrez{' '}
               <a
                 href={guidemate.url}
                 target="_blank"
@@ -278,7 +278,7 @@ export default function Footer() {
               >
                 {guidemate.name}
               </a>
-              , l'outil de gestion des activités pour les pros.{' '}
+              , l'application des guides, accompagnateurs et moniteurs.{' '}
               <Link href="/guidemate" className="underline hover:text-gray-900">
                 En savoir plus
               </Link>

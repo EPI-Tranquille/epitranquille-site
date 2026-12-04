@@ -12,7 +12,7 @@ import Link from 'next/link'
 export const metadata: Metadata = pageMetadata({
   title: 'Partenaires',
   description:
-    "SNAPEC, SNPSC, Guidemate et autres partenaires d'EPI Tranquille : découvrez les organisations qui font bénéficier leurs adhérent·es d'un accès privilégié à l'application.",
+    "SNAPEC, SNPSC, GuideMate et autres partenaires d'EPI Tranquille : découvrez les organisations qui font bénéficier leurs adhérent·es d'un accès privilégié à l'application.",
   path: '/partenaires',
   ownCover: true,
 })

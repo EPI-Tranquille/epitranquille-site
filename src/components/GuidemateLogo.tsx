@@ -3,7 +3,10 @@ import Image from 'next/image'
 
 import { guidemate } from '@/lib/guidemate'
 
-/** Logo de Guidemate, ou son nom en logo texte tant que le fichier manque. */
+/**
+ * Logo de GuideMate : celui de l'en-tête de leur site (icône montagne en
+ * sarcelle, puis le nom), ou le fichier fourni s'il est renseigné.
+ */
 export function GuidemateLogo({ className }: { className?: string }) {
   if (guidemate.logo) {
     return (
@@ -17,22 +20,21 @@ export function GuidemateLogo({ className }: { className?: string }) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1.5 font-bold tracking-tight text-gray-900',
+        'inline-flex items-center gap-2 font-semibold text-gray-900',
         className,
       )}
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true"
-        className="h-[1.1em] w-[1.1em] flex-none"
+        className="h-[1.2em] w-[1.2em] flex-none text-teal-600"
       >
-        <path
-          d="M2 20 9 7l4 7 3-4 6 10H2Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
+        <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
       </svg>
       {guidemate.name}
     </span>

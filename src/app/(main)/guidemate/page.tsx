@@ -9,9 +9,9 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Guidemate et EPI Tranquille : activités outdoor et registre EPI',
+  title: 'GuideMate et EPI Tranquille : gestion des clients et registre EPI',
   description:
-    "EPI Tranquille collabore avec Guidemate, l'outil de gestion des activités outdoor pour les pros de l'escalade et de la montagne. Vos activités avec Guidemate, votre registre EPI avec EPI Tranquille.",
+    "EPI Tranquille collabore avec GuideMate, l'application de gestion des clients et des journées guidées pour guides, accompagnateurs et moniteurs. Vos clients avec GuideMate, votre registre EPI avec EPI Tranquille.",
   path: '/guidemate',
   ownCover: true,
 })
@@ -100,15 +100,15 @@ export default function GuidematePage() {
                     Collaboration
                   </p>
                   <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    Vos activités avec {guidemate.name}, vos EPI avec EPI
+                    Vos clients avec {guidemate.name}, vos EPI avec EPI
                     Tranquille.
                   </h1>
                   <p className="mt-3 text-base text-gray-600">
                     {guidemate.name} et EPI Tranquille sont deux outils de
-                    gestion pensés pour les pros de l'escalade et de la
-                    montagne. Ils ne font pas la même chose : ils se complètent.
-                    C'est pour ça que nous avons choisi de nous faire connaître
-                    mutuellement.
+                    gestion pensés pour les guides, accompagnateurs et
+                    moniteurs, utilisables sur le terrain même sans réseau. Ils
+                    ne font pas la même chose : ils se complètent. C'est pour ça
+                    que nous avons choisi de nous faire connaître mutuellement.
                   </p>
                 </div>
               </div>
@@ -125,11 +125,13 @@ export default function GuidematePage() {
           <div className="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-8 lg:max-w-4xl lg:grid-cols-2">
             <ToolCard
               logo={<GuidemateLogo className="h-9" />}
-              title="La gestion de vos activités outdoor"
+              title="Vos clients et vos journées guidées"
               description={`${guidemate.tagline}.`}
               items={[
-                'Pensé pour les pros de l’escalade et de la montagne',
-                'Pour organiser et suivre vos activités au quotidien',
+                'Fiches clients : contacts, niveaux, historique des sorties',
+                'Suivi des journées guidées et tableau de bord de saison',
+                'Fonctionne hors ligne, synchronisé au retour du réseau',
+                'Exports pour vos bilans et votre comptable',
               ]}
               cta={{
                 label: `Découvrir ${guidemate.name}`,
@@ -155,18 +157,18 @@ export default function GuidematePage() {
             <div className="custom-typography">
               <h2>Pourquoi cette collaboration ?</h2>
               <p>
-                Moniteur·rices d'escalade, guides, structures outdoor : votre
-                métier, c'est d'emmener des gens dehors en sécurité. Autour, il
-                y a l'organisation des activités d'un côté, et le suivi du
-                matériel de l'autre, avec la tenue du registre de vos
+                Guides, accompagnateur·rices, moniteur·rices : votre métier,
+                c'est d'emmener des gens dehors en sécurité. Autour, il y a le
+                suivi des clients et des journées guidées d'un côté, et le suivi
+                du matériel de l'autre, avec la tenue du registre de vos
                 équipements de protection individuelle (EPI) et la traçabilité
                 des contrôles.
               </p>
               <p>
-                {guidemate.name} s'occupe de la gestion de vos activités, EPI
+                {guidemate.name} s'occupe de vos clients et de votre saison, EPI
                 Tranquille de la gestion de vos EPI. Plutôt qu'un outil qui fait
-                tout à moitié, deux outils spécialisés, faits par et pour des
-                pros du terrain, qui se recommandent l'un l'autre.
+                tout à moitié, deux outils spécialisés, pensés pour le terrain
+                et utilisables hors ligne, qui se recommandent l'un l'autre.
               </p>
               <p>
                 Pour en savoir plus sur vos obligations, lisez notre{' '}

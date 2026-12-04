@@ -34,11 +34,11 @@ export function GuidemateBanner() {
               Outil complémentaire
             </p>
             <p className="mt-1 text-lg font-semibold text-gray-900">
-              Vos activités avec {guidemate.name}, vos EPI avec EPI Tranquille
+              Vos clients avec {guidemate.name}, vos EPI avec EPI Tranquille
             </p>
             <p className="mt-1 text-sm text-gray-600">
-              {guidemate.tagline}. Deux outils pensés pour les pros, qui se
-              complètent.
+              {guidemate.tagline}, même sans réseau. Deux outils pensés pour le
+              terrain, qui se complètent.
             </p>
           </div>
           <div className="flex flex-none flex-col gap-2 sm:items-end">
