@@ -5,6 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { track } from '@/lib/analytics'
+
 import {
   type Level,
   type Platform,
@@ -89,6 +91,7 @@ function VideoCard({ tutorial }: { tutorial: Tutorial }) {
           <iframe
             src={`${embedUrl(tutorial)}?autoplay=1&rel=0`}
             title={tutorial.title}
+            data-video-slug={tutorial.slug}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
             className="absolute inset-0 h-full w-full"
@@ -96,7 +99,10 @@ function VideoCard({ tutorial }: { tutorial: Tutorial }) {
         ) : (
           <button
             type="button"
-            onClick={() => setPlaying(true)}
+            onClick={() => {
+              setPlaying(true)
+              track('video_played', { slug: tutorial.slug, page: window.location.pathname })
+            }}
             className="group absolute inset-0 h-full w-full"
             aria-label={`Lire la vidéo : ${tutorial.title}`}
           >
