@@ -1,5 +1,6 @@
 import { Audiences } from '@/components/Audiences'
 import { CallToAction } from '@/components/CallToAction'
+import { GuidemateBanner } from '@/components/GuidemateBanner'
 import { Faqs } from '@/components/Faqs'
 import { Hero } from '@/components/Hero'
 import Pricing from '@/components/Pricing'
@@ -202,6 +203,7 @@ export default function Home() {
       <Audiences />
       <PrimaryFeatures />
       <WebFeatures />
+      <GuidemateBanner />
       {/* <Reviews /> */}
       <Pricing />
       <CallToAction />

@@ -3,7 +3,9 @@ import whatsappQr from '@/images/whatsapp-qr.svg'
 import Image from 'next/image'
 
 import { Container } from '@/components/Container'
+import { GuidemateIcon } from '@/components/GuidemateLogo'
 import { whatsappUrl } from '@/config/links'
+import { guidemate } from '@/lib/guidemate'
 import { partners } from '@/lib/partners'
 import { facebookUrl, instagramUrl } from '@/lib/seo'
 import { youtubeChannelUrl } from '@/lib/tutorials'
@@ -261,6 +263,17 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/guidemate"
+                  className="flex items-center gap-2 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
+                >
+                  <GuidemateIcon className="h-7 w-7" />
+                  <span className="text-sm text-gray-500">
+                    {guidemate.name}
+                  </span>
+                </Link>
+              </li>
             </ul>
           </div>
           <div className="mt-8 border-t border-white/10 pt-8 md:flex md:items-center md:justify-between">

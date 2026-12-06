@@ -61,6 +61,7 @@ const staticRoutes: Array<{
   { path: '/tutoriels', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/blog', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/snapec', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/guidemate', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/partenaires', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/devenir-partenaire', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.4 },

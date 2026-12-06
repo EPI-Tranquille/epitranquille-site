@@ -1,5 +1,7 @@
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { GuidemateLogo } from '@/components/GuidemateLogo'
+import { guidemate } from '@/lib/guidemate'
 import { partners } from '@/lib/partners'
 import { JsonLd } from '@/components/JsonLd'
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
@@ -10,7 +12,7 @@ import Link from 'next/link'
 export const metadata: Metadata = pageMetadata({
   title: 'Partenaires',
   description:
-    "SNAPEC, SNPSC et autres partenaires d'EPI Tranquille : découvrez les organisations qui font bénéficier leurs adhérent·es d'un accès privilégié à l'application.",
+    "SNAPEC, SNPSC, GuideMate et autres partenaires d'EPI Tranquille : découvrez les organisations qui font bénéficier leurs adhérent·es d'un accès privilégié à l'application.",
   path: '/partenaires',
   ownCover: true,
 })
@@ -141,6 +143,34 @@ export default function PartnersPage() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="mx-auto mt-24 max-w-2xl text-center">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
+            Outils complémentaires
+          </h2>
+          <p className="mt-3 text-base text-gray-600">
+            Des outils pensés pour les pros, qui font autre chose qu'EPI
+            Tranquille et que nous recommandons.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 max-w-2xl">
+          <Link
+            href="/guidemate"
+            className="flex flex-col items-center gap-6 rounded-3xl bg-gray-50 p-6 transition-colors hover:bg-gray-100 sm:flex-row"
+          >
+            <span className="flex h-24 flex-none items-center justify-center rounded-2xl bg-white px-8 text-xl ring-1 ring-gray-900/5">
+              <GuidemateLogo />
+            </span>
+            <span className="text-center sm:text-left">
+              <span className="block text-lg/8 font-semibold tracking-tight text-gray-900">
+                {guidemate.name}
+              </span>
+              <span className="block text-base/7 text-gray-600">
+                {guidemate.tagline}.
+              </span>
+            </span>
+          </Link>
         </div>
 
         <div className="mx-auto mt-16 max-w-2xl text-center">
