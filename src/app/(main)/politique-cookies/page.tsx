@@ -4,6 +4,8 @@ import { type Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
+import { CookiePreferencesButton } from '@/components/CookiePreferencesButton'
+
 export const metadata: Metadata = pageMetadata({
   title: 'Politique de gestion des cookies',
   description:
@@ -23,7 +25,7 @@ export default function PolitiqueCookies() {
           Politique de gestion des cookies
         </h1>
         <div className="custom-typography">
-          <p className="text-center text-sm">En vigueur au 15/09/2024</p>
+          <p className="text-center text-sm">En vigueur au 06/12/2026</p>
           <p>
             Lors de l’utilisation de nos services des cookies (ou autres
             traceurs) sont déposés ou lus sur l’appareil que vous utilisez
@@ -144,16 +146,51 @@ export default function PolitiqueCookies() {
           <p>Liste des cookies utilisés :</p>
           <ul>
             <li>
-              PostHog : permet de faire du suivi d'audiences sur le Site et
-              d'analyser le trafic.
+              PostHog (mesure d&apos;audience, déposé seulement avec votre
+              accord) : un identifiant aléatoire de navigateur et la source de
+              votre première visite (site d&apos;origine, paramètres de
+              campagne, page d&apos;arrivée), communs au Site et à
+              l&apos;application web pour suivre un parcours de la première
+              visite jusqu&apos;à l&apos;inscription. Les données sont
+              hébergées dans l&apos;Union européenne (région européenne de
+              PostHog, à Francfort). Dans l&apos;application web, les adresses
+              des pages sont remplacées par le nom de l&apos;écran : aucun nom
+              de parc ni identifiant d&apos;équipement n&apos;est transmis.
+            </li>
+            <li>
+              Choix de consentement : un cookie qui retient votre réponse à la
+              bannière, commun au Site et à l&apos;application web. Il ne sert
+              qu&apos;à ne pas vous reposer la question.
+            </li>
+            <li>
+              Cookies de fonctionnement de l&apos;application web (session de
+              connexion, sécurité des formulaires) : indispensables, ils ne
+              demandent pas d&apos;accord.
             </li>
           </ul>
-          <p>La durée de vie de ces cookies est de treize mois.</p>
+          <p>La durée de vie de ces cookies est d&apos;un an au plus.</p>
           <h2>Consentement</h2>
           <p>
-            Votre consentement est requis pour l'utilisation de certains
-            cookies. Nous le recueillons au moyen d'une bannière informative
-            présente sur le Site et l’Application.
+            Votre consentement est requis pour les cookies de mesure
+            d&apos;audience. Nous le recueillons au moyen d&apos;une bannière
+            présente sur le Site et l’application web ; une seule réponse vaut
+            pour les deux. Tant que vous n&apos;avez pas répondu, ou si vous
+            refusez, aucun cookie de mesure n&apos;est déposé et aucune donnée
+            de navigation n&apos;est envoyée à PostHog. Vous pouvez changer
+            d&apos;avis à tout moment :
+          </p>
+          <p>
+            <CookiePreferencesButton />
+          </p>
+          <p>
+            Indépendamment de ces cookies, l&apos;Application mesure, depuis
+            nos serveurs, quelques étapes clés de son utilisation par les
+            comptes (voir la{' '}
+            <Link href="/politique-confidentialite">
+              politique de confidentialité
+            </Link>
+            , section « Mesure d&apos;audience »). Rien n&apos;est alors déposé
+            ni lu sur votre appareil.
           </p>
           <h2>Vos droits à l'égard de vos données personnelles</h2>
           <p>

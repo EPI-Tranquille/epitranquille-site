@@ -23,7 +23,7 @@ export default function PolitiqueConfidentialite() {
           Politique de confidentialité
         </h1>
         <div className="custom-typography">
-          <p className="text-center text-sm">En vigueur au 03/11/2026</p>
+          <p className="text-center text-sm">En vigueur au 06/12/2026</p>
           <p>
             Chez EPI Tranquille nous sommes soucieux des droits des individus,
             notamment au regard des traitements automatisés et dans une volonté
@@ -309,6 +309,17 @@ export default function PolitiqueConfidentialite() {
                 <td>30 jours</td>
               </tr>
               <tr>
+                <td>mesure d&apos;audience (PostHog)</td>
+                <td>1 an</td>
+              </tr>
+              <tr>
+                <td>
+                  source d&apos;arrivée enregistrée avec le compte à
+                  l&apos;inscription
+                </td>
+                <td>durée de vie du compte</td>
+              </tr>
+              <tr>
                 <td>mise en œuvre d'une assistance pour les Utilisateurs</td>
                 <td></td>
               </tr>
@@ -403,7 +414,8 @@ export default function PolitiqueConfidentialite() {
             <li>
               quand l’Application recourt aux services de prestataires pour
               fournir l'assistance utilisateurs, les services de paiement, les
-              envois de mail et le suivi des erreurs (Sentry, voir ci-dessous).
+              envois de mail, le suivi des erreurs (Sentry, voir ci-dessous) et
+              la mesure d&apos;audience (PostHog, voir ci-dessous).
               Ces prestataires disposent d'un accès limité aux données de
               l'utilisateur, dans le cadre de l'exécution de ces prestations, et
               ont l'obligation contractuelle de les utiliser en conformité avec
@@ -476,6 +488,55 @@ export default function PolitiqueConfidentialite() {
             clauses contractuelles types de la Commission européenne, et par
             l’adhésion de Functional Software, Inc. au Data Privacy Framework
             UE–États-Unis.
+          </p>
+          <h2>Mesure d&apos;audience (PostHog)</h2>
+          <p>
+            Pour savoir comment nos utilisateurs découvrent EPI Tranquille et
+            améliorer le Site et l’Application, nous utilisons le service
+            PostHog, édité par PostHog, Inc. Les données sont hébergées dans
+            l’Union européenne (région européenne de PostHog, à Francfort) et
+            conservées un an au plus.
+          </p>
+          <p>
+            Sur le Site et l’application web, <strong>avec votre accord</strong>{' '}
+            donné dans la bannière (voir la{' '}
+            <Link href="/politique-cookies">politique de cookies</Link>), PostHog
+            reçoit les pages consultées (dans l’application web, le nom de
+            l’écran seulement, sans nom de parc ni identifiant
+            d’équipement), la source de la visite (site d’origine, paramètres
+            de campagne des liens), les clics sur les boutons d’inscription, de
+            téléchargement et de contact, le type de navigateur et
+            d’appareil, et des mesures de vitesse d’affichage. Une fois
+            connecté à l’application web, ces données sont rattachées à
+            l’identifiant interne de votre compte.
+          </p>
+          <p>
+            Depuis nos serveurs, et sans rien déposer sur votre appareil,
+            l’Application (web et mobile) envoie aussi à PostHog quelques étapes
+            clés de son utilisation : création et activation du compte, création
+            d’un parc, import d’un registre, paliers du nombre d’EPI (1, 10, 50,
+            200), contrôles enregistrés, prêts, invitations et évolution de
+            l’abonnement. Ces événements portent l’identifiant interne de votre
+            compte, son type (professionnel, club, particulier) et, à
+            l’inscription, la source d’arrivée décrite ci-dessous ; jamais votre
+            nom, votre adresse e-mail ni le contenu de votre registre. Ce
+            traitement repose sur notre intérêt légitime à comprendre et
+            améliorer l’Application (article 6.1.f du RGPD) ; vous pouvez vous y
+            opposer en écrivant à{' '}
+            <a href="mailto:data@epitranquille.com">data@epitranquille.com</a>.
+          </p>
+          <p>
+            Lors d’une inscription sur l’application web, la source
+            d’arrivée est enregistrée avec le compte : les paramètres de
+            campagne présents dans l’adresse de la page d’inscription (par
+            exemple « instagram » ou « flyer ») et le nom du site d’où vous
+            venez, jamais l’adresse complète de la page.
+          </p>
+          <p>
+            PostHog, Inc. étant une société américaine, un accès depuis les
+            États-Unis reste possible pour les besoins du service ; il est
+            encadré par un accord de traitement des données incluant les
+            clauses contractuelles types de la Commission européenne.
           </p>
           <h2>Protection des données</h2>
           <p>

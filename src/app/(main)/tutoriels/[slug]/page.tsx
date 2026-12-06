@@ -112,6 +112,7 @@ export default async function TutorielPage({
               <iframe
                 src={`${embedUrl(tutorial)}?rel=0`}
                 title={tutorial.title}
+                data-video-slug={tutorial.slug}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="absolute inset-0 h-full w-full"

@@ -7,6 +7,7 @@ import '@/styles/tailwind.css'
 import { CSPostHogProvider } from './providers'
 import { CookieConsent } from '@/components/CookieConsent'
 import { PostHogPageView } from '@/components/PostHogPageView'
+import { AnalyticsListeners } from '@/components/AnalyticsListeners'
 import CrispChat from '@/components/CrispChat'
 import { appStoreId } from '@/config/links'
 
@@ -77,6 +78,7 @@ export default function RootLayout({
       <CSPostHogProvider>
         <body className="flex h-full flex-col">
           <PostHogPageView />
+          <AnalyticsListeners />
           <CrispChat />
           {children}
           <CookieConsent />
