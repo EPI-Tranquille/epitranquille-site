@@ -107,8 +107,7 @@ export default function GuidematePage() {
                     {guidemate.name} et EPI Tranquille sont deux outils de
                     gestion pensés pour les guides, accompagnateurs et
                     moniteurs, utilisables sur le terrain même sans réseau. Ils
-                    ne font pas la même chose : ils se complètent. C'est pour ça
-                    que nous avons choisi de nous faire connaître mutuellement.
+                    ne font pas la même chose : ils se complètent.
                   </p>
                 </div>
               </div>
