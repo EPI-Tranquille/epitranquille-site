@@ -4,7 +4,8 @@
  * moniteurs. GuideMate met un bandeau
  * EPI Tranquille sur son site, nous en mettons un sur le nôtre :
  * - bandeau en milieu de page d'accueil (components/GuidemateBanner.tsx) ;
- * - ligne « Outil complémentaire » dans le pied de page ;
+ * - logo dans « En partenariat avec » du pied de page (images/logos/logo_guidemate.svg,
+ *   l'icône de leur site) ;
  * - page dédiée /guidemate, et une section sur /partenaires.
  *
  * Le logo reprend celui de l'en-tête de leur site (icône montagne sarcelle et

@@ -1,4 +1,5 @@
 import logo from '@/images/logos/logo_nobg_primary.svg'
+import logo_guidemate from '@/images/logos/logo_guidemate.svg'
 import whatsappQr from '@/images/whatsapp-qr.svg'
 import Image from 'next/image'
 
@@ -262,27 +263,22 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/guidemate"
+                  className="flex items-center gap-2 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
+                >
+                  <Image
+                    src={logo_guidemate}
+                    alt=""
+                    className="h-7 w-auto rounded"
+                  />
+                  <span className="text-sm text-gray-500">
+                    {guidemate.name}
+                  </span>
+                </Link>
+              </li>
             </ul>
-          </div>
-          <div className="mt-8 border-t border-gray-200 pt-8">
-            <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
-              Outil complémentaire
-            </p>
-            <p className="mt-3 text-sm text-gray-600">
-              Pour gérer vos clients et vos journées guidées, découvrez{' '}
-              <a
-                href={guidemate.url}
-                target="_blank"
-                rel="noopener"
-                className="font-semibold text-gray-900 underline hover:text-gray-700"
-              >
-                {guidemate.name}
-              </a>
-              , l'application des guides, accompagnateurs et moniteurs.{' '}
-              <Link href="/guidemate" className="underline hover:text-gray-900">
-                En savoir plus
-              </Link>
-            </p>
           </div>
           <div className="mt-8 border-t border-white/10 pt-8 md:flex md:items-center md:justify-between">
             <div className="flex space-x-6 md:order-2">

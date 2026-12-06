@@ -141,12 +141,12 @@ export default function GuidematePage() {
             <ToolCard
               logo={<Logo />}
               title="Votre registre EPI, sur le web et le mobile"
-              description="Le registre EPI des pros de la montagne, conçu selon la norme NF S72-701."
+              description="Registre EPI pour les pros, clubs et collectivités."
               items={[
-                'Ajout des EPI depuis une base de données de produits',
-                'Durée de vie et date de mise au rebut calculées',
-                'Contrôles périodiques unitaires ou par lot, alertes',
-                'Prêts et sorties, export PDF du registre',
+                'Ajout en quelques secondes : scannez l’étiquette (n° de série, QR code, datamatrix), la fiche est pré-remplie',
+                'Contrôles unitaires ou par lot, sur le terrain, avec photos et commentaires',
+                'Plus aucune échéance oubliée : alertes par e-mail ou notification',
+                'Registre PDF en un clic, consultable même sans réseau',
               ]}
               cta={{ label: 'Créer mon compte gratuitement', href: SIGNUP_URL }}
             />
