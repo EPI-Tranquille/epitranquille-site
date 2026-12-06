@@ -124,8 +124,8 @@ export default function GuidematePage() {
           <div className="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-8 lg:max-w-4xl lg:grid-cols-2">
             <ToolCard
               logo={<GuidemateLogo className="h-9" />}
-              title="Vos clients et vos journées guidées"
-              description={`${guidemate.tagline}.`}
+              title="Application de gestion pour guides, accompagnateurs et moniteurs"
+              description="Pour vous faciliter la gestion de vos clients et de vos journées, sur le terrain et à la maison. Données disponibles sur le téléphone même sans réseau, puis synchronisées — idéal pour l'alpinisme, l'itinérance et les sorties outdoor."
               items={[
                 'Fiches clients : contacts, niveaux, historique des sorties',
                 'Suivi des journées guidées et tableau de bord de saison',
@@ -152,23 +152,8 @@ export default function GuidematePage() {
             />
           </div>
 
-          <div className="mx-auto mt-24 max-w-2xl">
+          <div className="mx-auto mt-16 max-w-2xl text-center">
             <div className="custom-typography">
-              <h2>Pourquoi cette collaboration ?</h2>
-              <p>
-                Guides, accompagnateur·rices, moniteur·rices : votre métier,
-                c'est d'emmener des gens dehors en sécurité. Autour, il y a le
-                suivi des clients et des journées guidées d'un côté, et le suivi
-                du matériel de l'autre, avec la tenue du registre de vos
-                équipements de protection individuelle (EPI) et la traçabilité
-                des contrôles.
-              </p>
-              <p>
-                {guidemate.name} s'occupe de vos clients et de votre saison, EPI
-                Tranquille de la gestion de vos EPI. Plutôt qu'un outil qui fait
-                tout à moitié, deux outils spécialisés, pensés pour le terrain
-                et utilisables hors ligne, qui se recommandent l'un l'autre.
-              </p>
               <p>
                 Pour en savoir plus sur vos obligations, lisez notre{' '}
                 <Link href="/blog/pourquoi-registre-epi-obligatoire">
