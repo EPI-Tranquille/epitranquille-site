@@ -159,8 +159,8 @@ export default function PartnersPage() {
             href="/guidemate"
             className="flex flex-col items-center gap-6 rounded-3xl bg-gray-50 p-6 transition-colors hover:bg-gray-100 sm:flex-row"
           >
-            <span className="flex h-24 w-40 flex-none items-center justify-center rounded-2xl bg-white text-2xl ring-1 ring-gray-900/5">
-              <GuidemateLogo className="h-10" />
+            <span className="flex h-24 flex-none items-center justify-center rounded-2xl bg-white px-8 text-xl ring-1 ring-gray-900/5">
+              <GuidemateLogo />
             </span>
             <span className="text-center sm:text-left">
               <span className="block text-lg/8 font-semibold tracking-tight text-gray-900">

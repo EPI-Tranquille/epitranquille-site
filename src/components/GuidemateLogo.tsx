@@ -24,19 +24,26 @@ export function GuidemateLogo({ className }: { className?: string }) {
         className,
       )}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="h-[1.2em] w-[1.2em] flex-none text-teal-600"
-      >
-        <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
-      </svg>
+      <GuidemateIcon className="h-[1.2em] w-[1.2em]" />
       {guidemate.name}
     </span>
+  )
+}
+
+/** Icône seule du logo GuideMate : la montagne en sarcelle de leur en-tête. */
+export function GuidemateIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={clsx('flex-none text-teal-600', className)}
+    >
+      <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+    </svg>
   )
 }

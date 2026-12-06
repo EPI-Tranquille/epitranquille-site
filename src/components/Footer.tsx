@@ -1,9 +1,9 @@
 import logo from '@/images/logos/logo_nobg_primary.svg'
-import logo_guidemate from '@/images/logos/logo_guidemate.svg'
 import whatsappQr from '@/images/whatsapp-qr.svg'
 import Image from 'next/image'
 
 import { Container } from '@/components/Container'
+import { GuidemateIcon } from '@/components/GuidemateLogo'
 import { whatsappUrl } from '@/config/links'
 import { guidemate } from '@/lib/guidemate'
 import { partners } from '@/lib/partners'
@@ -268,11 +268,7 @@ export default function Footer() {
                   href="/guidemate"
                   className="flex items-center gap-2 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
                 >
-                  <Image
-                    src={logo_guidemate}
-                    alt=""
-                    className="h-7 w-auto rounded"
-                  />
+                  <GuidemateIcon className="h-7 w-7" />
                   <span className="text-sm text-gray-500">
                     {guidemate.name}
                   </span>
