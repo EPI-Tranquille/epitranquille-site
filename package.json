@@ -20,6 +20,7 @@
     "@types/mdx": "^2.0.14",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^1.0.12",
     "clsx": "^2.1.0",
     "crisp-sdk-web": "^1.1.2",
