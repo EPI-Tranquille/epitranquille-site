@@ -192,6 +192,14 @@ export default function PolitiqueCookies() {
             , section « Mesure d&apos;audience »). Rien n&apos;est alors déposé
             ni lu sur votre appareil.
           </p>
+          <p>
+            Le Site compte aussi ses visites de façon anonyme avec Vercel Web
+            Analytics, l&apos;outil de son hébergeur : pages vues, site
+            d&apos;origine, pays et type d&apos;appareil. Aucun cookie
+            n&apos;est déposé et aucun identifiant n&apos;est gardé d&apos;un
+            jour sur l&apos;autre ; ces statistiques ne servent qu&apos;à
+            connaître la fréquentation du Site.
+          </p>
           <h2>Vos droits à l'égard de vos données personnelles</h2>
           <p>
             Vous disposez d'un droit d'accès, de rectification, de limitation et
