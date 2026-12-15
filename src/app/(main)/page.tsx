@@ -1,13 +1,14 @@
-import { Audiences } from '@/components/Audiences'
 import { CallToAction } from '@/components/CallToAction'
 import { GuidemateBanner } from '@/components/GuidemateBanner'
 import { Faqs } from '@/components/Faqs'
+import { FeatureExplorer } from '@/components/FeatureExplorer'
+import { FeatureGrid } from '@/components/FeatureGrid'
 import { Hero } from '@/components/Hero'
-import Pricing from '@/components/Pricing'
-import { PrimaryFeatures } from '@/components/PrimaryFeatures'
-import { Reviews } from '@/components/Reviews'
+import { Highlights } from '@/components/Highlights'
+import { Audiences } from '@/components/Audiences'
 import { Specialisation } from '@/components/Specialisation'
-import { WebFeatures } from '@/components/WebPrimaryFeatures'
+import Pricing from '@/components/Pricing'
+import { Reviews } from '@/components/Reviews'
 import { JsonLd } from '@/components/JsonLd'
 import { appStoreUrl, playStoreUrl } from '@/config/links'
 import screenshotMobileDashboard from '@/images/mobile/dashboard.jpg'
@@ -194,19 +195,24 @@ const PageSchema = [
   mobileApplicationSchema('Android', playStoreUrl),
 ]
 
+// Reviews are still placeholders: hidden everywhere until real testimonials
+// are collected. Set to true to show them again.
+const showReviews = false
+
 export default function Home() {
   return (
     <>
       <JsonLd data={PageSchema} />
       <Hero />
+      <Highlights />
       <Specialisation />
       <Audiences />
-      <PrimaryFeatures />
-      <WebFeatures />
-      <GuidemateBanner />
-      {/* <Reviews /> */}
+      <FeatureExplorer />
+      <FeatureGrid />
+      {showReviews && <Reviews />}
       <Pricing />
       <CallToAction />
+      <GuidemateBanner />
       <Faqs />
     </>
   )

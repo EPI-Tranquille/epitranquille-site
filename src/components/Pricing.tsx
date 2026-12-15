@@ -1,12 +1,12 @@
 'use client'
 
-import { Disclosure, DisclosureButton, Radio, RadioGroup } from '@headlessui/react'
+import { Disclosure, DisclosureButton } from '@headlessui/react'
 import clsx from 'clsx'
 import { useState } from 'react'
 
-import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { Logomark } from '@/components/Logo'
+import { SegmentedSwitch } from '@/components/SegmentedSwitch'
 import { whatsappUrl } from '@/config/links'
 
 const plans = [
@@ -168,14 +168,16 @@ function Plan({
   return (
     <section
       className={clsx(
-        'flex flex-col overflow-hidden rounded-3xl p-4 shadow-lg shadow-gray-900/5 sm:p-6',
-        featured ? 'order-first bg-gray-900 lg:order-0' : 'bg-white',
+        'flex flex-col overflow-hidden rounded-3xl p-6 sm:p-7',
+        featured
+          ? 'order-first bg-gray-950 lg:order-0'
+          : 'border border-gray-200 bg-white',
       )}
     >
       <h3
         className={clsx(
-          'flex items-center text-lg font-semibold sm:text-base',
-          featured ? 'text-white' : 'text-gray-900',
+          'flex items-center text-lg font-bold tracking-tight',
+          featured ? 'text-white' : 'text-gray-950',
         )}
       >
         <Logomark className={clsx('h-6 w-6 flex-none', logomarkClassName)} />
@@ -183,8 +185,8 @@ function Plan({
       </h3>
       <p
         className={clsx(
-          'relative mt-3 flex text-3xl tracking-tight sm:mt-5',
-          featured ? 'text-white' : 'text-gray-900',
+          'relative mt-5 flex text-4xl font-bold tracking-[-0.03em]',
+          featured ? 'text-white' : 'text-gray-950',
         )}
       >
         {price.Monthly === price.Annually ? (
@@ -216,8 +218,8 @@ function Plan({
       </p>
       <p
         className={clsx(
-          'mt-3 text-sm',
-          featured ? 'text-gray-300' : 'text-gray-700',
+          'mt-3 text-[0.9375rem] leading-relaxed',
+          featured ? 'text-gray-300' : 'text-gray-600',
         )}
       >
         {description}
@@ -246,7 +248,7 @@ function Plan({
               className={clsx(
                 '-my-2 divide-y text-sm',
                 featured
-                  ? 'divide-gray-800 text-gray-300'
+                  ? 'divide-white/10 text-gray-300'
                   : 'divide-gray-200 text-gray-700',
                 open ? 'block' : 'hidden',
                 'lg:block',
@@ -262,17 +264,35 @@ function Plan({
           </>
         )}
       </Disclosure>
-      <Button
+      <a
         href={button.href}
-        color={featured ? 'primary' : 'gray'}
-        className="mt-6"
-        aria-label={`Get started with the ${name} plan for ${price}`}
+        className={clsx(
+          'mt-6 rounded-full px-5 py-3 text-center text-[0.9375rem] font-bold transition-colors',
+          featured
+            ? 'bg-primary text-green-950 hover:bg-green-400'
+            : 'bg-gray-950 text-white hover:bg-gray-800',
+        )}
       >
         {button.label}
-      </Button>
+      </a>
     </section>
   )
 }
+
+const periodOptions = [
+  { value: 'Monthly', label: 'Mensuel' },
+  {
+    value: 'Annually',
+    label: (
+      <>
+        Annuel{' '}
+        <span className="ml-1 rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-green-950">
+          -10 %
+        </span>
+      </>
+    ),
+  },
+] as const
 
 export default function Pricing() {
   let [activePeriod, setActivePeriod] = useState<'Monthly' | 'Annually'>(
@@ -283,103 +303,68 @@ export default function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      className="border-t border-gray-200 bg-gray-100 pt-12 pb-20 sm:py-32"
+      className="bg-[#f6fbf8] py-16 sm:py-28"
     >
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 id="pricing-title" className="section-title">
+        <div className="mx-auto max-w-3xl sm:text-center">
+          <p className="text-sm font-semibold tracking-[0.2em] text-green-700 uppercase">
             Tarifs
+          </p>
+          <h2
+            id="pricing-title"
+            className="mt-4 text-[1.875rem] leading-tight font-bold tracking-[-0.03em] text-gray-950 sm:text-5xl sm:leading-[1.1]"
+          >
+            Gratuit pour démarrer.
+            <br />
+            <span className="text-gray-400">Évolutif ensuite.</span>
           </h2>
-          <p className="section-subtitle">
+          <p className="mt-6 text-lg leading-relaxed text-gray-600">
             Que vous soyez un particulier, un indépendant, une association, une
             collectivité ou une structure plus importante nous avons le tarif
             qu'il vous faut.
           </p>
         </div>
 
-        <div className="mt-8 flex justify-center">
-          <div className="relative">
-            <RadioGroup
-              value={activePeriod}
-              onChange={setActivePeriod}
-              className="grid grid-cols-2"
-            >
-              {[
-                ['Monthly', 'Mensuellement'],
-                ['Annually', 'Annuellement (-10%)'],
-              ].map(([period, periodLabel]) => (
-                <Radio
-                  key={period}
-                  value={period}
-                  className={clsx(
-                    'cursor-pointer border border-gray-300 px-[calc(--spacing(3)-1px)] py-[calc(--spacing(2)-1px)] text-center text-sm text-gray-700 transition-colors hover:border-gray-400 data-focus:outline-2 data-focus:outline-offset-2',
-                    period === 'Monthly'
-                      ? 'rounded-l-lg'
-                      : '-ml-px rounded-r-lg',
-                  )}
-                >
-                  {periodLabel}
-                </Radio>
-              ))}
-            </RadioGroup>
-            <div
-              aria-hidden="true"
-              className={clsx(
-                'pointer-events-none absolute inset-0 z-10 grid grid-cols-2 overflow-hidden rounded-lg bg-primary transition-all duration-300',
-                activePeriod === 'Monthly'
-                  ? '[clip-path:inset(0_50%_0_0)]'
-                  : '[clip-path:inset(0_0_0_calc(50%-1px))]',
-              )}
-            >
-              {[
-                ['Monthly', 'Mensuellement'],
-                ['Annually', 'Annuellement (-10%)'],
-              ].map(([period, periodLabel]) => (
-                <div
-                  key={period}
-                  className={clsx(
-                    'shrink-0 py-2 text-center text-sm font-semibold text-white',
-                    period === 'Annually' && '-ml-px',
-                  )}
-                >
-                  {periodLabel}
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="mt-8 flex sm:mt-10 sm:justify-center">
+          <SegmentedSwitch
+            value={activePeriod}
+            options={periodOptions}
+            onChange={setActivePeriod}
+          />
         </div>
 
-        <div className="mx-auto mt-16 grid grid-cols-1 items-start gap-x-8 gap-y-10 sm:mt-20 md:grid-cols-2 lg:max-w-none lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 items-start gap-4 sm:mt-14 md:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan) => (
             <Plan key={plan.name} {...plan} activePeriod={activePeriod} />
           ))}
         </div>
 
-        <div className="mx-auto mt-20 max-w-2xl text-center">
-          <p className="section-subtitle">
-            Vous ne trouvez pas le tarif qui vous convient ? Vous voulez plus
-            d'EPI mais pas forcément autant de parcs ou d'utilisateurs ? Pas de
-            problème nous pouvons faire une offre sur mesure pour vous.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Button
+        <div className="mt-4 flex flex-col gap-6 rounded-3xl border border-gray-200 bg-white p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xl font-bold tracking-tight text-gray-950">
+              Besoin d'une offre sur mesure ?
+            </p>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-gray-600">
+              Vous ne trouvez pas le tarif qui vous convient ? Vous voulez plus
+              d'EPI mais pas forcément autant de parcs ou d'utilisateurs ? Pas
+              de problème nous pouvons faire une offre sur mesure pour vous.
+            </p>
+          </div>
+          <div className="flex flex-none flex-wrap gap-3">
+            <a
               href="mailto:contact@epitranquille.com"
-              color="gray"
-              size="lg"
-              aria-label="Demander un devis"
+              className="rounded-full bg-gray-950 px-5 py-3 text-[0.9375rem] font-bold text-white transition-colors hover:bg-gray-800"
             >
               Demander un devis
-            </Button>
-            <Button
+            </a>
+            <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              variant="outline"
-              color="gray"
-              size="lg"
+              className="rounded-full border border-gray-300 bg-white px-5 py-3 text-[0.9375rem] font-semibold text-gray-900 transition-colors hover:border-gray-400"
             >
               Nous écrire sur WhatsApp
-            </Button>
+            </a>
           </div>
         </div>
       </Container>

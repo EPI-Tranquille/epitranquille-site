@@ -14,6 +14,8 @@
 | Résumé pour les assistants IA | `/llms.txt` (`src/app/llms.txt/route.ts`) |
 | Guides « durée de vie des EPI » et « gestion / contrôle des EPI » | `src/app/(main)/blog/` |
 | Page SNAPEC enrichie + FAQ dédiée | `src/app/(main)/snapec/page.tsx` |
+| Modèle de registre EPI à télécharger (Excel) | `public/modele-registre-epi.xlsx` |
+| Fiche Google Business Profile dans `sameAs` | `googleBusinessProfileUrl` dans `src/lib/seo.ts` |
 
 ### À faire vivre dans le code
 
@@ -25,7 +27,8 @@
   (étoiles, prix). Ne jamais inventer ni laisser vieillir la note.
 - **Chaque nouvelle vidéo** : l'ajouter dans `src/lib/tutorials.ts` avec un
   `slug`, une `publishedAt`, une `duration` et si possible une `transcript`.
-- **Modèle de registre EPI** (`public/modele-registre-epi.xlsx`) : copie
+- **Modèle de registre EPI** (`public/modele-registre-epi.xlsx`, en place
+  et lié depuis les articles « registre EPI » et « import Excel ») : copie
   du modèle d'import de l'app (`public/modele-import-epi.xlsx` dans le dépôt
   `epitranquille`, généré par `docs/templates/build_import_template.py`).
   Le recopier ici à chaque modification du modèle de l'app, en gardant le
@@ -35,75 +38,38 @@
   EPI », « EPI canyoning », « EPI spéléo »… Penser au champ `updated` quand
   un article est revu.
 
-## 1. Google Search Console (prioritaire)
+## 1. Google Search Console : fait
 
-1. Ajouter la propriété **Domaine** `epitranquille.com` (validation DNS chez
-   le registrar). À défaut, une propriété « préfixe d'URL » validée par
-   balise : mettre la valeur dans la variable d'environnement Vercel
-   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`.
-2. Envoyer `https://epitranquille.com/sitemap.xml`.
-3. Après déploiement, tester l'accueil, `/snapec`, une page
-   `/tutoriels/...` et un article dans le
-   [test des résultats enrichis](https://search.google.com/test/rich-results),
-   puis « Inspection de l'URL » → « Demander une indexation ».
-4. Suivre les rapports **Améliorations** (fil d'Ariane, vidéos, FAQ,
-   applications) et **Performances** (requêtes « snapec », « registre epi »,
-   « durée de vie epi »…).
+Propriété validée et sitemap envoyé. Reste à faire vivre :
 
-Faire de même dans **Bing Webmaster Tools** (import direct depuis Search
-Console) : Bing alimente ChatGPT Search et Copilot.
+- après chaque nouvelle page importante (article, vidéo), « Inspection de
+  l'URL » → « Demander une indexation », et vérifier le balisage dans le
+  [test des résultats enrichis](https://search.google.com/test/rich-results) ;
+- suivre les rapports **Améliorations** (fil d'Ariane, vidéos, FAQ,
+  applications) et **Performances** (requêtes « snapec », « registre epi »,
+  « durée de vie epi »…).
 
-## 2. Fiche Google Business Profile
+Si ce n'est pas encore fait, faire de même dans **Bing Webmaster Tools**
+(import direct depuis Search Console) : Bing alimente ChatGPT Search et
+Copilot.
 
-**Éligibilité, à lire avant de créer la fiche.** Google réserve les fiches
-aux établissements qui rencontrent leurs clients en personne, à une adresse
-ou en se déplaçant. Une activité 100 % en ligne n'est pas éligible et
-risque la suspension. La fiche est légitime si vous accueillez des clients
-ou vous déplacez réellement chez eux (formation au registre, aide aux
-contrôles dans les clubs, installation sur place…). Dans ce cas :
+## 2. Fiche Google Business Profile : en ligne, il manque des avis
 
-- **Type** : établissement de service (« zone desservie »), **adresse
-  masquée** (Champcella, 05310, n'apparaît pas publiquement).
-- **Nom** : `EPI Tranquille`, exactement, sans mots-clés ajoutés (interdit).
-- **Catégorie principale** : `Développeur de logiciels` (ou `Société de
-  logiciels`, selon ce que propose la liste au moment de la création).
-  **Catégories secondaires** possibles si elles correspondent à une
-  activité réelle : `Consultant`, `Service de formation`.
-- **Zone desservie** : Hautes-Alpes, Isère, Savoie, Haute-Savoie, région
-  Provence-Alpes-Côte d'Azur, Auvergne-Rhône-Alpes… (20 zones max).
-- **Site web** : `https://epitranquille.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
-- **Description** (750 caractères max), à adapter :
-
-  > EPI Tranquille est le registre EPI numérique des professionnel·les de
-  > l'escalade, du canyoning, de l'alpinisme, de la spéléologie et de la
-  > via ferrata. Conçue par un moniteur d'escalade DEJEPS selon la norme
-  > NF S72-701, l'application web et mobile (iOS, Android) permet
-  > d'ajouter ses EPI depuis une base de produits, de suivre leur durée de
-  > vie, de réaliser les contrôles périodiques, de gérer les prêts et
-  > d'exporter son registre en PDF. Gratuit jusqu'à 50 EPI. Partenaire du
-  > SNAPEC : registre gratuit pour les adhérent·es.
-
-- **Services** : Registre EPI numérique · Contrôle périodique des EPI ·
-  Suivi de la durée de vie des EPI · Import de registre Excel ·
-  Accompagnement des clubs et structures.
-- **Produits** (onglet Produits, avec photo, prix et lien) : formules
-  Basique (gratuit), Indépendant (5 €/mois), Premium (13 €/mois),
-  Entreprise (50 €/mois), et l'application mobile.
-- **Photos** : logo, image de couverture, 5 à 10 captures d'écran (web et
-  mobile), photos réelles de contrôles d'EPI sur le terrain. Les photos
-  réelles comptent plus que les visuels marketing.
-- **Vidéos** : téléverser les tutoriels (30 s à 2 min).
-- **Posts** : un post par nouvel article ou nouvelle vidéo.
-- **Avis** : demander un avis aux utilisateurs satisfaits (lien court
-  fourni par Google), y répondre systématiquement.
-
-Une fois la fiche validée, ajouter son URL (lien « maps.google.com/?cid=… »)
-à `sameAs` dans `src/lib/seo.ts`.
-
-**Si la fiche n'est pas éligible**, le panneau de connaissances de la marque
-(logo, liens, description à droite des résultats) se construit sans elle, à
-partir des données `Organization` déjà en place, des profils `sameAs` et des
-mentions sur d'autres sites : c'est le levier à privilégier.
+- Fiche : <https://share.google/iJMflkMO2LzhIRyss>, déjà dans `sameAs`
+  (`googleBusinessProfileUrl` dans `src/lib/seo.ts`).
+- **Avis (prioritaire)** : la fiche n'en a pas encore assez. Envoyer le lien
+  court « Demander des avis » (fourni dans la fiche) aux utilisateurs
+  satisfaits : adhérent·es SNAPEC, clubs, salles, moniteur·ices déjà
+  inscrit·es. L'ajouter dans les mails de bienvenue / de suivi et le
+  proposer de vive voix après une formation. Répondre à chaque avis.
+  Interdit par Google : offrir une contrepartie, ou filtrer pour ne
+  solliciter que les avis positifs.
+- **Entretien** : un post par nouvel article ou nouvelle vidéo ; tutoriels
+  en vidéo (30 s à 2 min) ; photos réelles de contrôles d'EPI sur le
+  terrain (elles comptent plus que les visuels marketing) ; mettre à jour
+  services, produits et tarifs s'ils changent.
+- Rappel des règles : nom `EPI Tranquille` exactement, sans mot-clé ajouté ;
+  adresse masquée (établissement de service, zone desservie).
 
 ## 3. Apparaître sur « snapec », « gestion epi », « durée de vie epi »…
 
