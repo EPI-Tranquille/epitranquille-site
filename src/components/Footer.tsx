@@ -38,12 +38,9 @@ const navigation = {
     { name: 'Nous contacter', href: '/contact' },
   ],
   legal: [
-    { name: "Conditions générales d'utilisation", href: '/cgu' },
-    {
-      name: 'Politique de confidentialité',
-      href: '/politique-confidentialite',
-    },
-    { name: 'Politique de gestion des cookies', href: '/politique-cookies' },
+    { name: 'CGU', href: '/cgu' },
+    { name: 'Confidentialité', href: '/politique-confidentialite' },
+    { name: 'Cookies', href: '/politique-cookies' },
     { name: 'Mentions légales', href: '/mentions-legales' },
   ],
   social: [
@@ -98,33 +95,52 @@ const navigation = {
   ],
 }
 
+const columns = [
+  { title: 'Produit', links: navigation.solutions },
+  { title: 'Ressources', links: navigation.support },
+  { title: 'À propos', links: navigation.company },
+  { title: 'Légal', links: navigation.legal },
+]
+
+function ColumnTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="text-xs font-semibold tracking-[0.15em] text-gray-500 uppercase">
+      {children}
+    </h3>
+  )
+}
+
 export default function Footer() {
   return (
     <footer
       aria-labelledby="footer-heading"
-      className="border-t border-gray-200"
+      className="border-t border-gray-200 bg-gray-50"
     >
       <h2 id="footer-heading" className="sr-only">
-        Footer
+        Pied de page
       </h2>
-      <Container>
-        <div className="mx-auto px-6 pt-16 pb-8 sm:pt-24 lg:px-8 lg:pt-24">
-          <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-            <div className="flex flex-wrap items-center gap-6 text-gray-900">
-              <div className="flex items-center">
-                <Image src={logo} alt="" className="h-10 w-auto" />
+      <Container className="pt-14 pb-8 sm:pt-16">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          {/* Brand, contact, apps and partners. */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <Image src={logo} alt="" className="h-9 w-auto" />
+              <p className="text-lg font-semibold text-gray-950">
+                EPI Tranquille
+              </p>
+            </div>
+            <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-gray-600">
+              Le registre EPI des pros de l'escalade et de la montagne. Sur le
+              web, iOS et Android.
+            </p>
+            <a
+              href="mailto:contact@epitranquille.com"
+              className="mt-2 inline-block text-[0.9375rem] font-medium text-green-800 hover:text-green-950"
+            >
+              contact@epitranquille.com
+            </a>
 
-                <div className="ml-4">
-                  <p className="text-base font-semibold">EPI Tranquille</p>
-                  <p className="mt-0.5 text-sm">Gérez vos EPI simplement.</p>
-                  <a
-                    href="mailto:contact@epitranquille.com"
-                    className="text-sm text-blue-500 underline"
-                  >
-                    contact@epitranquille.com
-                  </a>
-                </div>
-              </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -134,7 +150,7 @@ export default function Footer() {
                 <Image
                   src={whatsappQr}
                   alt="QR code pour nous écrire sur WhatsApp"
-                  className="h-20 w-20 rounded-md border border-gray-200"
+                  className="h-16 w-16 rounded-md border border-gray-200 bg-white"
                 />
                 <span>
                   Scannez pour
@@ -144,157 +160,86 @@ export default function Footer() {
                   sur WhatsApp
                 </span>
               </a>
-            </div>
-            <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
-              <div className="md:grid md:grid-cols-2 md:gap-8">
-                <div>
-                  <h3 className="text-sm leading-6 font-semibold">
-                    Notre solution
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.solutions.map((item) => (
-                      <li key={item.name}>
-                        <Link
-                          href={item.href}
-                          className="text-sm leading-6 text-gray-600 hover:text-gray-900"
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-10 md:mt-0">
-                  <h3 className="text-sm leading-6 font-semibold">
-                    Des questions ?
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.support.map((item) => (
-                      <li key={item.name}>
-                        <Link
-                          href={item.href}
-                          className="text-sm leading-6 text-gray-600 hover:text-gray-900"
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="md:grid md:grid-cols-2 md:gap-8">
-                <div>
-                  <h3 className="text-sm leading-6 font-semibold">
-                    À propos d'EPI Tranquille
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.company.map((item) => (
-                      <li key={item.name}>
-                        <Link
-                          href={item.href}
-                          className="text-sm leading-6 text-gray-600 hover:text-gray-900"
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-10 md:mt-0">
-                  <h3 className="text-sm leading-6 font-semibold">
-                    Informations légales
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.legal.map((item) => (
-                      <li key={item.name}>
-                        <Link
-                          href={item.href}
-                          className="text-sm leading-6 text-gray-600 hover:text-gray-900"
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="flex flex-col gap-2">
+                <AppStoreLink />
+                <GooglePlayLink />
               </div>
             </div>
-          </div>
-          <div className="mt-16 border-t border-gray-200 pt-8 sm:mt-20 lg:mt-24 lg:flex lg:items-center lg:justify-between">
-            <div>
-              <h3 className="text-sm leading-6 font-semibold">
-                Emportez votre registre EPI partout
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-gray-600">
-                L'application mobile EPI Tranquille est maintenant disponible
-                gratuitement sur iOS et Android.
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-4 lg:mt-0">
-              <AppStoreLink />
-              <GooglePlayLink />
-            </div>
-          </div>
-          <div className="mt-10 border-t border-gray-200 pt-8">
-            <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
-              En partenariat avec
-            </p>
-            <ul
-              role="list"
-              className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4"
-            >
-              {partners.map((partner) => (
-                <li key={partner.name}>
-                  <Link
-                    href={partner.href}
-                    {...(partner.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    className="flex items-center gap-2 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
-                  >
-                    <Image
-                      src={partner.logo}
-                      alt=""
-                      className="h-7 w-auto rounded"
-                    />
-                    <span className="text-sm text-gray-500">
+
+            <div className="mt-8">
+              <ColumnTitle>Partenaires et outils</ColumnTitle>
+              <ul role="list" className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+                {partners.map((partner) => (
+                  <li key={partner.name}>
+                    <Link
+                      href={partner.href}
+                      {...(partner.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
+                    >
+                      <Image
+                        src={partner.logo}
+                        alt=""
+                        className="h-6 w-auto rounded"
+                      />
                       {partner.name}
-                    </span>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/guidemate"
+                    className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
+                  >
+                    <GuidemateIcon className="h-6 w-6" />
+                    {guidemate.name}
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link
-                  href="/guidemate"
-                  className="flex items-center gap-2 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
-                >
-                  <GuidemateIcon className="h-7 w-7" />
-                  <span className="text-sm text-gray-500">
-                    {guidemate.name}
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="mt-8 border-t border-white/10 pt-8 md:flex md:items-center md:justify-between">
-            <div className="flex space-x-6 md:order-2">
-              {navigation.social.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-500 hover:text-gray-400"
-                >
-                  <span className="sr-only">{item.name}</span>
-                  <item.icon aria-hidden="true" className="h-6 w-6" />
-                </a>
-              ))}
+              </ul>
             </div>
-            <p className="mt-8 text-xs leading-5 text-gray-400 md:order-1 md:mt-0">
-              &copy; {new Date().getFullYear()} EPI Tranquille. Tous droits
-              réservés.
-            </p>
+          </div>
+
+          {/* Link columns. */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-7">
+            {columns.map((column) => (
+              <div key={column.title}>
+                <ColumnTitle>{column.title}</ColumnTitle>
+                <ul role="list" className="mt-4 space-y-3">
+                  {column.links.map((item) => (
+                    <li key={item.name}>
+                      <Link
+                        href={item.href}
+                        className="text-[0.9375rem] text-gray-600 hover:text-gray-950"
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col-reverse gap-6 border-t border-gray-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-gray-500">
+            &copy; {new Date().getFullYear()} EPI Tranquille. Tous droits
+            réservés.
+          </p>
+          <div className="flex gap-5">
+            {navigation.social.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-500 hover:text-gray-900"
+              >
+                <span className="sr-only">{item.name}</span>
+                <item.icon aria-hidden="true" className="h-5 w-5" />
+              </a>
+            ))}
           </div>
         </div>
       </Container>

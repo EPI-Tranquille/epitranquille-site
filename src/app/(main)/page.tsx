@@ -5,6 +5,8 @@ import { FeatureExplorer } from '@/components/FeatureExplorer'
 import { FeatureGrid } from '@/components/FeatureGrid'
 import { Hero } from '@/components/Hero'
 import { Highlights } from '@/components/Highlights'
+import { Audiences } from '@/components/Audiences'
+import { Specialisation } from '@/components/Specialisation'
 import Pricing from '@/components/Pricing'
 import { Reviews } from '@/components/Reviews'
 import { JsonLd } from '@/components/JsonLd'
@@ -199,6 +201,8 @@ export default function Home() {
       <JsonLd data={PageSchema} />
       <Hero />
       <Highlights />
+      <Specialisation />
+      <Audiences />
       <FeatureExplorer />
       <FeatureGrid />
       {/* <Reviews /> */}

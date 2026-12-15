@@ -77,27 +77,13 @@ export const faqs: Faq[] = [
   },
 ]
 
-function PlusSmallIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+function ChevronDownIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path
-        d="M12 6.75v10.5M6.75 12h10.5"
+        d="m6 9 6 6 6-6"
         stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function MinusSmallIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M6.75 12h10.5"
-        stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={1.8}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -125,64 +111,70 @@ export function Faqs({ items = faqs }: { items?: Faq[] }) {
     <section
       id="faqs"
       aria-labelledby="faqs-title"
-      className="border-t border-gray-200 pt-12 pb-20 sm:py-32"
+      className="border-t border-gray-200 pt-14 pb-20 sm:py-28"
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(items)) }}
       />
       <Container>
-        <div className="mx-auto max-w-2xl lg:mx-0">
-          <h2 id="faqs-title" className="section-title">
+        <div className="text-center">
+          <p className="text-sm font-semibold tracking-[0.2em] text-green-700 uppercase">
             Questions fréquentes
-          </h2>
-          <p className="section-subtitle">
-            Trouvez rapidement la réponse à vos questions et sinon n'hésitez pas
-            à{' '}
-            <a
-              href="mailto:contact@epitranquille.com"
-              className="text-gray-900 underline"
-            >
-              nous contacter
-            </a>{' '}
-            par e-mail ou{' '}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-900 underline"
-            >
-              sur WhatsApp
-            </a>
-            .
           </p>
+          <h2
+            id="faqs-title"
+            className="mt-4 text-[1.875rem] leading-tight font-bold tracking-[-0.03em] text-gray-950 sm:text-5xl sm:leading-[1.1]"
+          >
+            Tout savoir sur EPI Tranquille
+          </h2>
         </div>
-        <dl className="mx-auto mt-16 max-w-3xl divide-y divide-gray-900/10 sm:mt-20">
+        <dl className="mx-auto mt-10 max-w-4xl space-y-3 sm:mt-16">
           {items.map((faq) => (
             <Disclosure
               key={faq.question}
               as="div"
-              className="py-6 first:pt-0 last:pb-0"
+              className="rounded-2xl border border-gray-200 bg-gray-50"
             >
               <dt>
-                <DisclosureButton className="group flex w-full items-start justify-between text-left text-gray-900">
-                  <span className="text-base/7 font-semibold">
+                <DisclosureButton className="group flex w-full items-center justify-between gap-6 px-5 py-5 text-left text-gray-950 sm:px-7">
+                  <span className="text-base font-semibold sm:text-lg">
                     {faq.question}
                   </span>
-                  <span className="ml-6 flex h-7 items-center">
-                    <PlusSmallIcon className="size-6 group-data-open:hidden" />
-                    <MinusSmallIcon className="size-6 group-not-data-open:hidden" />
-                  </span>
+                  <ChevronDownIcon className="size-5 flex-none text-green-700 transition-transform group-data-open:rotate-180" />
                 </DisclosureButton>
               </dt>
               {/* Panneau gardé dans le HTML même fermé : les réponses restent lisibles
                   par Google et les moteurs IA. */}
-              <DisclosurePanel as="dd" unmount={false} className="mt-2 pr-12">
+              <DisclosurePanel
+                as="dd"
+                unmount={false}
+                className="px-5 pb-5 sm:px-7 sm:pr-16"
+              >
                 <p className="text-base/7 text-gray-600">{faq.answer}</p>
               </DisclosurePanel>
             </Disclosure>
           ))}
         </dl>
+        <p className="mt-10 text-center text-base text-gray-500">
+          Une autre question ? Écrivez-nous{' '}
+          <a
+            href="mailto:contact@epitranquille.com"
+            className="font-semibold text-green-800 hover:text-green-950"
+          >
+            par e-mail
+          </a>{' '}
+          ou{' '}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-green-800 hover:text-green-950"
+          >
+            sur WhatsApp
+          </a>
+          .
+        </p>
       </Container>
     </section>
   )
