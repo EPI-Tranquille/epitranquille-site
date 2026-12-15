@@ -6,6 +6,7 @@ import Image, { type StaticImageData } from 'next/image'
 import { useState } from 'react'
 
 import { Container } from '@/components/Container'
+import { SegmentedSwitch } from '@/components/SegmentedSwitch'
 import { BrowserFrame, PhoneMockup } from '@/components/DeviceFrames'
 import screenshotMobileAjouter from '@/images/mobile/ajouter.jpg'
 import screenshotMobileAlertes from '@/images/mobile/alertes.jpg'
@@ -204,39 +205,10 @@ function ChevronIcon({
   )
 }
 
-function ModeSwitch({
-  mode,
-  onChange,
-}: {
-  mode: Mode
-  onChange: (mode: Mode) => void
-}) {
-  const options: { value: Mode; label: string }[] = [
-    { value: 'web', label: 'Application web' },
-    { value: 'mobile', label: 'Application mobile' },
-  ]
-
-  return (
-    <div className="inline-flex gap-1 rounded-full bg-green-100/70 p-1.5">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={mode === option.value}
-          onClick={() => onChange(option.value)}
-          className={clsx(
-            'rounded-full px-5 py-2.5 text-[0.9375rem] font-semibold transition-colors',
-            mode === option.value
-              ? 'bg-gray-950 text-white'
-              : 'text-gray-700 hover:text-gray-950',
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  )
-}
+const modeOptions: ReadonlyArray<{ value: Mode; label: string }> = [
+  { value: 'web', label: 'Application web' },
+  { value: 'mobile', label: 'Application mobile' },
+]
 
 function StepButton({
   direction,
@@ -275,7 +247,7 @@ function Explorer() {
 
   return (
     <div className="mt-8 hidden flex-col items-center sm:flex">
-      <ModeSwitch mode={mode} onChange={changeMode} />
+      <SegmentedSwitch value={mode} options={modeOptions} onChange={changeMode} />
 
       <TabGroup
         key={mode}
