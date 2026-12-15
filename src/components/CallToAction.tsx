@@ -1,59 +1,116 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
-import { CircleBackground } from '@/components/CircleBackground'
+import { AppStoreLink } from '@/components/AppStoreLink'
 import { Container } from '@/components/Container'
-import { Button } from './Button'
-import { AppStoreLink } from './AppStoreLink'
-import { GooglePlayLink } from './GooglePlayLink'
+import { PhoneMockup } from '@/components/DeviceFrames'
+import { GooglePlayLink } from '@/components/GooglePlayLink'
+import appDownloadQr from '@/images/app-download-qr.svg'
+import screenshotMobileRegistre from '@/images/mobile/registre.jpg'
+import screenshotWebTableauDeBord from '@/images/screenshots/tableau_de_bord.jpeg'
 
-function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+const signupUrl = 'https://app.epitranquille.com/signup/'
+
+function Eyebrow({
+  className,
+  children,
+}: {
+  className: string
+  children: React.ReactNode
+}) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M9 6l6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <p className={`text-xs font-bold tracking-[0.15em] uppercase ${className}`}>
+      {children}
+    </p>
   )
 }
 
+/**
+ * Closing call to action: one card for the web app, one for the mobile app.
+ * Target of the hero's "Télécharger l'app mobile" button (#essai-gratuit).
+ * On phones the mobile card comes first and screenshots are left out.
+ */
 export function CallToAction() {
   return (
     <section
       id="essai-gratuit"
-      className="relative overflow-hidden bg-gray-900 pt-12 pb-20 sm:py-28"
+      aria-labelledby="essai-gratuit-title"
+      className="py-16 sm:py-24"
     >
-      <div className="absolute left-20 top-1/2 -translate-y-1/2 sm:left-1/2 sm:-translate-x-1/2">
-        <CircleBackground color="#fff" className="animate-spin-slower" />
-      </div>
-      <Container className="relative">
-        <div className="mx-auto max-w-md sm:text-center">
-          <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl">
-            Commencez aujourd'hui
-          </h2>
-          <p className="mt-4 text-lg text-gray-300">
-            Créer un compte gratuitement prend 1 minute pour pouvoir ensuite
-            commencer à gérer vos EPI.
-          </p>
-          <div className="mt-8 hidden justify-center sm:flex">
-            <Button color="white" href="https://app.epitranquille.com/signup/">
-              Commencer gratuitement
-            </Button>
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <AppStoreLink color="white" />
-            <GooglePlayLink color="white" />
-          </div>
-          <Link
-            href="https://app.epitranquille.com/signup/"
-            className="group mt-4 flex items-center justify-center gap-1 text-sm font-semibold text-white hover:text-gray-200 sm:hidden"
+      <Container>
+        <div className="sm:text-center">
+          <h2
+            id="essai-gratuit-title"
+            className="text-[2rem] leading-tight font-bold tracking-[-0.03em] text-gray-950 sm:text-[2.75rem] sm:leading-[1.1]"
           >
-            Commencer sur le web
-            <ChevronRightIcon className="h-4 w-4 flex-none transition-transform group-hover:translate-x-0.5" />
-          </Link>
+            Commencez aujourd'hui, gratuitement.
+          </h2>
+          <p className="mt-3 text-base text-gray-600 sm:text-lg">
+            Créer un compte prend 1 minute. Ensuite, votre registre vous suit
+            partout.
+          </p>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 md:grid-cols-2 md:gap-5">
+          {/* Web app */}
+          <div className="overflow-hidden rounded-3xl border border-green-100 bg-[#f1fbf5] p-6 md:h-[25rem] md:pr-0 md:pb-0 lg:p-8 lg:pr-0 lg:pb-0">
+            <Eyebrow className="text-green-800">Au bureau</Eyebrow>
+            <h3 className="mt-2 text-[1.375rem] font-semibold text-gray-950 sm:text-[1.625rem]">
+              Sur le web
+            </h3>
+            <p className="mt-2 text-[0.9375rem] text-gray-600 md:pr-8 lg:text-base">
+              Import Excel, contrôles par lot, utilisateurs et registre PDF.
+            </p>
+            <Link
+              href={signupUrl}
+              className="bg-primary mt-5 inline-block rounded-full px-5 py-3 text-[0.9375rem] font-bold text-green-950 transition-colors hover:bg-green-400"
+            >
+              Créer mon compte gratuit
+            </Link>
+            <Image
+              src={screenshotWebTableauDeBord}
+              alt="Tableau de bord de l'application web EPI Tranquille"
+              sizes="40rem"
+              className="mt-7 hidden h-auto w-[40rem] max-w-none rounded-tl-xl border border-green-100 md:block"
+            />
+          </div>
+
+          {/* Mobile app: first on phones. */}
+          <div className="order-first flex gap-6 overflow-hidden rounded-3xl bg-gray-950 p-6 md:order-none md:h-[25rem] lg:p-8">
+            <div className="min-w-0 flex-1">
+              <Eyebrow className="text-green-400">Sur le terrain</Eyebrow>
+              <h3 className="mt-2 text-[1.375rem] font-semibold text-white sm:text-[1.625rem]">
+                Sur votre téléphone
+              </h3>
+              <p className="mt-2 text-[0.9375rem] text-gray-300 lg:text-base">
+                Scan, contrôles et registre consultable sans réseau.
+              </p>
+              <div className="mt-5 grid grid-cols-2 gap-3 md:flex md:flex-col md:items-start">
+                <AppStoreLink color="white" />
+                <GooglePlayLink color="white" />
+              </div>
+              <div className="mt-5 hidden items-center gap-3 md:flex">
+                <Image
+                  src={appDownloadQr}
+                  alt="QR code pour installer l'application mobile EPI Tranquille"
+                  className="h-16 w-16 rounded-lg"
+                />
+                <p className="text-sm leading-snug text-gray-300">
+                  Ou scannez
+                  <br />
+                  pour installer
+                </p>
+              </div>
+            </div>
+            <PhoneMockup className="mt-2 hidden h-fit w-48 flex-none lg:block">
+              <Image
+                src={screenshotMobileRegistre}
+                alt="Registre EPI sur l'application mobile : liste des EPI avec leur statut et leur emplacement."
+                sizes="12rem"
+                className="h-auto w-full"
+              />
+            </PhoneMockup>
+          </div>
         </div>
       </Container>
     </section>
