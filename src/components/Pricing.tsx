@@ -169,9 +169,7 @@ function Plan({
     <section
       className={clsx(
         'flex flex-col overflow-hidden rounded-3xl p-6 sm:p-7',
-        featured
-          ? 'order-first bg-gray-950 lg:order-0'
-          : 'border border-gray-200 bg-white',
+        featured ? 'bg-gray-950' : 'border border-gray-200 bg-white',
       )}
     >
       <h3

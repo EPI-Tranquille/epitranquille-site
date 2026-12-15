@@ -85,16 +85,18 @@ export function Hero() {
           </Link>
         </div>
 
-        {/* Phone: store badges first, web sign-up second. */}
+        {/* Phone: the app download is the main action, the web is a discreet
+            fallback. */}
         <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3 sm:hidden">
           <AppStoreLink />
           <GooglePlayLink />
         </div>
         <Link
           href={signupUrl}
-          className="mt-3 w-full max-w-sm rounded-full border border-gray-300 bg-white py-3 text-[0.9375rem] font-semibold text-gray-900 sm:hidden"
+          className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-gray-700 underline decoration-gray-300 underline-offset-4 sm:hidden"
         >
-          Commencer sur le web
+          Ou commencer sur le web
+          <ArrowRightIcon className="h-3.5 w-3.5 flex-none" />
         </Link>
 
         <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-gray-600">
