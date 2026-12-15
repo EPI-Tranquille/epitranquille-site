@@ -11,6 +11,9 @@ import screenshotWebTableauDeBord from '@/images/screenshots/tableau_de_bord.jpe
 
 const signupUrl = 'https://app.epitranquille.com/signup/'
 
+// Wider, flatter store badges than the default ones.
+const storeBadgeClassName = 'py-1! md:w-48!'
+
 function Eyebrow({
   className,
   children,
@@ -53,7 +56,7 @@ export function CallToAction() {
 
         <div className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 md:grid-cols-2 md:gap-5">
           {/* Web app */}
-          <div className="overflow-hidden rounded-3xl border border-green-100 bg-[#f1fbf5] p-6 md:h-[25rem] md:pr-0 md:pb-0 lg:p-8 lg:pr-0 lg:pb-0">
+          <div className="overflow-hidden rounded-3xl border border-green-100 bg-[#f1fbf5] p-6 md:h-[26rem] md:pr-0 md:pb-0 lg:p-8 lg:pr-0 lg:pb-0">
             <Eyebrow className="text-green-800">Au bureau</Eyebrow>
             <h3 className="mt-2 text-[1.375rem] font-semibold text-gray-950 sm:text-[1.625rem]">
               Sur le web
@@ -76,8 +79,8 @@ export function CallToAction() {
           </div>
 
           {/* Mobile app: first on phones. */}
-          <div className="order-first flex gap-6 overflow-hidden rounded-3xl bg-gray-950 p-6 md:order-none md:h-[25rem] lg:p-8">
-            <div className="min-w-0 flex-1">
+          <div className="order-first flex gap-6 overflow-hidden rounded-3xl bg-gray-950 p-6 md:order-none md:h-[26rem] md:pb-0 lg:p-8 lg:pb-0">
+            <div className="min-w-0 flex-1 md:pb-6 lg:pb-8">
               <Eyebrow className="text-green-400">Sur le terrain</Eyebrow>
               <h3 className="mt-2 text-[1.375rem] font-semibold text-white sm:text-[1.625rem]">
                 Sur votre téléphone
@@ -86,14 +89,14 @@ export function CallToAction() {
                 Scan, contrôles et registre consultable sans réseau.
               </p>
               <div className="mt-5 grid grid-cols-2 gap-3 md:flex md:flex-col md:items-start">
-                <AppStoreLink color="white" />
-                <GooglePlayLink color="white" />
+                <AppStoreLink color="white" className={storeBadgeClassName} />
+                <GooglePlayLink color="white" className={storeBadgeClassName} />
               </div>
               <div className="mt-5 hidden items-center gap-3 md:flex">
                 <Image
                   src={appDownloadQr}
                   alt="QR code pour installer l'application mobile EPI Tranquille"
-                  className="h-16 w-16 rounded-lg"
+                  className="h-20 w-20 rounded-lg"
                 />
                 <p className="text-sm leading-snug text-gray-300">
                   Ou scannez
@@ -102,7 +105,10 @@ export function CallToAction() {
                 </p>
               </div>
             </div>
-            <PhoneMockup className="mt-2 hidden h-fit w-48 flex-none lg:block">
+            <PhoneMockup
+              cropped
+              className="hidden h-[22.5rem] w-48 flex-none self-end lg:block"
+            >
               <Image
                 src={screenshotMobileRegistre}
                 alt="Registre EPI sur l'application mobile : liste des EPI avec leur statut et leur emplacement."
