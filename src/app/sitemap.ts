@@ -13,6 +13,7 @@ import screenshotWebControleDetaille from '@/images/screenshots/controle_detaill
 import screenshotWebControleRapide from '@/images/screenshots/controle_rapide.jpeg'
 import screenshotWebDetail from '@/images/screenshots/detail.jpeg'
 import screenshotWebLoans from '@/images/screenshots/loans.jpeg'
+import screenshotWebRegistre from '@/images/screenshots/registre.jpeg'
 import screenshotWebTableauDeBord from '@/images/screenshots/tableau_de_bord.jpeg'
 import screenshotWebUtilisateurs from '@/images/screenshots/utilisateurs.jpeg'
 import { getAllArticles } from '@/lib/articles'
@@ -28,6 +29,7 @@ import {
 // Captures d'écran de la page d'accueil, déclarées pour la recherche Images.
 const homeImages = [
   screenshotWebTableauDeBord,
+  screenshotWebRegistre,
   screenshotWebBdd,
   screenshotWebDetail,
   screenshotWebControleRapide,

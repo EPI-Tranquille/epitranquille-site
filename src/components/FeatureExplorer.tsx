@@ -21,6 +21,7 @@ import screenshotWebControleDetaille from '@/images/screenshots/controle_detaill
 import screenshotWebControleRapide from '@/images/screenshots/controle_rapide.jpeg'
 import screenshotWebDetail from '@/images/screenshots/detail.jpeg'
 import screenshotWebLoans from '@/images/screenshots/loans.jpeg'
+import screenshotWebRegistre from '@/images/screenshots/registre.jpeg'
 import screenshotWebTableauDeBord from '@/images/screenshots/tableau_de_bord.jpeg'
 import screenshotWebUtilisateurs from '@/images/screenshots/utilisateurs.jpeg'
 
@@ -40,43 +41,42 @@ const webFeatures: Feature[] = [
     description:
       "Visualisez en un coup d'œil l'état de votre parc EPI et la date de votre prochaine inspection.",
     image: screenshotWebTableauDeBord,
-    alt: "Tableau de bord de l'application web EPI Tranquille : compteurs du parc par état (56 EPI au total, 53 valides, 2 réformés, 1 à surveiller) et prochain contrôle prévu dans 2 mois.",
+    alt: "Tableau de bord de l'application web EPI Tranquille : compteurs du parc par état (56 EPI au total, 53 valides, 2 réformés, 1 à surveiller), prochain contrôle dans 12 jours et complétude des fiches.",
   },
   {
     title: 'Registre EPI',
     description:
       'Retrouvez tous vos EPI, leur statut, leur emplacement et leur prochaine échéance dans un registre toujours à jour.',
-    // TODO: add the web screenshot of the register page.
-    image: null,
-    alt: "Registre EPI de l'application web : liste des EPI avec leur statut, leur emplacement et leur prochaine échéance.",
+    image: screenshotWebRegistre,
+    alt: "Registre EPI de l'application web : barre de recherche, filtres (état, catégorie, fabricant, tags…) et liste des EPI avec numéro de série, identifiant, fabricant, catégorie, état, prochain contrôle et date de mise au rebut.",
   },
   {
     title: 'Base de données',
     description:
       "Une base de données d'EPI à portée de clic afin d'accélérer la saisie de vos EPI.",
     image: screenshotWebBdd,
-    alt: "Écran d'ajout d'un EPI : la recherche « grigri » dans la base de produits propose les modèles GRIGRI et GRIGRI+ de Petzl pour pré-remplir la fiche, ou l'ajout d'un EPI personnalisé.",
+    alt: "Écran d'ajout d'un EPI : la recherche « aerot » dans la base de produits propose les harnais Béal AEROTEAM IV et d'autres modèles pour pré-remplir la fiche, avec un rappel pour lire l'étiquette de l'EPI.",
   },
   {
     title: 'Fiche détaillée',
     description:
       'Chaque EPI a sa propre fiche : historique complet (fabrication, achat, mise en service), caractéristiques, contrôles passés et documents associés.',
     image: screenshotWebDetail,
-    alt: "Fiche d'un EPI (descendeur Petzl GRIGRI) : cycle de vie avec dernier contrôle, prochain contrôle et mise au rebut théorique, caractéristiques, historique de fabrication, d'achat et de mise en service, contrôles passés et notice associée.",
+    alt: "Fiche d'un EPI (longe Petzl CONNECT ADJUST) : cycle de vie avec dernier contrôle, prochain contrôle et mise au rebut théorique, caractéristiques, complétude de la fiche, historique de fabrication, d'achat et de mise en service, contrôles passés et notice associée.",
   },
   {
     title: 'Contrôle par lot',
     description:
       "Besoin d'inspecter un lot de plusieurs EPI rapidement ? C'est possible avec le contrôle par lot.",
     image: screenshotWebControleRapide,
-    alt: "Registre EPI avec quatre harnais Béal AEROTEAM IV sélectionnés et la fenêtre d'inspection rapide ouverte : choix de l'état après contrôle (valide, à réparer, à surveiller, réformé, disparu) et commentaire commun.",
+    alt: "Registre EPI avec deux poulies Petzl MICRO TRAXION sélectionnées et la fenêtre de contrôle rapide ouverte : choix de l'état après contrôle (valide, à réparer, à surveiller, réformé, disparu), photos et commentaire commun.",
   },
   {
     title: 'Contrôle détaillé',
     description:
       'Pour un contrôle plus poussé, renseignez un commentaire par EPI et faites évoluer son statut (valide, réformé...) en toute traçabilité.',
     image: screenshotWebControleDetaille,
-    alt: "Écran de contrôle détaillé de quatre harnais : date du contrôle, commentaires généraux, puis pour chaque EPI un état, un commentaire individuel et l'ajout de photos.",
+    alt: "Écran de contrôle de huit EPI (mousquetons Sm'D TRIACT-LOCK) : date du contrôle, commentaires généraux, option de contrôle détaillé, puis pour chaque EPI un état, un commentaire individuel et l'ajout de photos.",
   },
   {
     title: 'Utilisateurs',
