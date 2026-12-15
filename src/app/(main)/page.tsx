@@ -201,10 +201,10 @@ export default function Home() {
       <Highlights />
       <FeatureExplorer />
       <FeatureGrid />
-      <GuidemateBanner />
       {/* <Reviews /> */}
       <Pricing />
       <CallToAction />
+      <GuidemateBanner />
       <Faqs />
     </>
   )

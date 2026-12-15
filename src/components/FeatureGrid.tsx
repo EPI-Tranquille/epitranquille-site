@@ -9,7 +9,7 @@ const textCards = [
   {
     title: 'Hors connexion',
     description:
-      'Registre PDF, fiches et contrôles consultables sans réseau, au fond du canyon.',
+      "Registre PDF, fiches et contrôles consultables sans réseau, au fond du canyon depuis l'app mobile.",
   },
   {
     title: 'Import Excel',

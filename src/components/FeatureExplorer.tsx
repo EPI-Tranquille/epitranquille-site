@@ -19,20 +19,20 @@ import screenshotWebBdd from '@/images/screenshots/bdd.jpeg'
 import screenshotWebControleDetaille from '@/images/screenshots/controle_detaille.jpeg'
 import screenshotWebControleRapide from '@/images/screenshots/controle_rapide.jpeg'
 import screenshotWebDetail from '@/images/screenshots/detail.jpeg'
+import screenshotWebLoans from '@/images/screenshots/loans.jpeg'
 import screenshotWebTableauDeBord from '@/images/screenshots/tableau_de_bord.jpeg'
 import screenshotWebUtilisateurs from '@/images/screenshots/utilisateurs.jpeg'
 
 type Feature = {
   title: string
   description: string
-  image: StaticImageData
+  /** `null` while the screenshot is not available yet. */
+  image: StaticImageData | null
   alt: string
 }
 
 type Mode = 'web' | 'mobile'
 
-// TODO: add a "Registre EPI" entry in second position once a web screenshot
-// of the register page is available in src/images/screenshots/.
 const webFeatures: Feature[] = [
   {
     title: 'Tableau de bord',
@@ -40,6 +40,21 @@ const webFeatures: Feature[] = [
       "Visualisez en un coup d'œil l'état de votre parc EPI et la date de votre prochaine inspection.",
     image: screenshotWebTableauDeBord,
     alt: "Tableau de bord de l'application web EPI Tranquille : compteurs du parc par état (56 EPI au total, 53 valides, 2 réformés, 1 à surveiller) et prochain contrôle prévu dans 2 mois.",
+  },
+  {
+    title: 'Registre EPI',
+    description:
+      'Retrouvez tous vos EPI, leur statut, leur emplacement et leur prochaine échéance dans un registre toujours à jour.',
+    // TODO: add the web screenshot of the register page.
+    image: null,
+    alt: "Registre EPI de l'application web : liste des EPI avec leur statut, leur emplacement et leur prochaine échéance.",
+  },
+  {
+    title: 'Base de données',
+    description:
+      "Une base de données d'EPI à portée de clic afin d'accélérer la saisie de vos EPI.",
+    image: screenshotWebBdd,
+    alt: "Écran d'ajout d'un EPI : la recherche « grigri » dans la base de produits propose les modèles GRIGRI et GRIGRI+ de Petzl pour pré-remplir la fiche, ou l'ajout d'un EPI personnalisé.",
   },
   {
     title: 'Fiche détaillée',
@@ -63,18 +78,18 @@ const webFeatures: Feature[] = [
     alt: "Écran de contrôle détaillé de quatre harnais : date du contrôle, commentaires généraux, puis pour chaque EPI un état, un commentaire individuel et l'ajout de photos.",
   },
   {
-    title: 'Base de données',
-    description:
-      "Une base de données d'EPI à portée de clic afin d'accélérer la saisie de vos EPI.",
-    image: screenshotWebBdd,
-    alt: "Écran d'ajout d'un EPI : la recherche « grigri » dans la base de produits propose les modèles GRIGRI et GRIGRI+ de Petzl pour pré-remplir la fiche, ou l'ajout d'un EPI personnalisé.",
-  },
-  {
     title: 'Utilisateurs',
     description:
-      "Vous êtes plusieurs à gérer les EPI d'un club ou d'une collectivité ? Invitez des personnes à rejoindre un parc EPI pour une gestion collaborative.",
+      "Vous êtes plusieurs gestionnaires d'EPI dans un club ou une collectivité ? Vous effectuez les contrôles EPI d'un club en tant que moniteur·rice ? Invitez des personnes à rejoindre un parc EPI pour une gestion collaborative.",
     image: screenshotWebUtilisateurs,
     alt: 'Paramètres du parc, onglet Utilisateurs : liste des personnes ayant accès au parc avec leur rôle, et formulaire pour inviter un·e utilisateur·rice par e-mail en choisissant son rôle.',
+  },
+  {
+    title: 'Gestion des prêts/sorties',
+    description:
+      'Vous louez du matériel pour des particuliers ? Vous organisez des sorties au sein de votre club ? Faites un suivi détaillé du matériel qui rentre et sort de votre parc EPI.',
+    image: screenshotWebLoans,
+    alt: "Détail d'une sortie « Sortie falaise — initiation adultes » : dates de sortie et de retour, responsable de la sortie et liste des 11 EPI emportés (corde, descendeurs, harnais…).",
   },
 ]
 
@@ -94,14 +109,14 @@ const mobileFeatures: Feature[] = [
     alt: "Scan de l'étiquette d'un mousqueton dans l'application mobile pour identifier l'EPI et lire son numéro de série.",
   },
   {
-    title: 'Ajouter un EPI',
+    title: 'Ajouter un EPI rapidement',
     description:
       'Choisissez le modèle dans le catalogue et ajoutez un EPI à votre registre en quelques secondes, grâce aux informations pré-remplies.',
     image: screenshotMobileAjouter,
     alt: "Choix du modèle d'un EPI dans le catalogue de l'application mobile, par catégorie et fabricant, pour pré-remplir ses informations.",
   },
   {
-    title: 'Registre',
+    title: 'Registre complet',
     description:
       'Retrouvez tous vos EPI, leur statut et leur emplacement, toujours à jour dans votre poche.',
     image: screenshotMobileRegistre,
@@ -110,32 +125,67 @@ const mobileFeatures: Feature[] = [
   {
     title: 'Export PDF',
     description:
-      'Exportez votre registre EPI en PDF et consultez-le à tout moment, même hors connexion.',
+      'Exportez votre registre EPI en PDF et consultez-le à tout moment, même hors-connexion.',
     image: screenshotMobileExportPdf,
     alt: "Export du registre EPI en PDF depuis l'application mobile, consultable hors connexion.",
   },
   {
-    title: 'Alertes',
+    title: 'Alertes personnalisables',
     description:
       "Choisissez comment et quand être alerté·e avant l'expiration d'EPI ou le contrôle de votre parc.",
     image: screenshotMobileAlertes,
     alt: "Réglage des alertes avant l'expiration d'un EPI ou le contrôle périodique du parc dans l'application mobile.",
   },
   {
-    title: 'Historique',
+    title: 'Historique de chaque EPI',
     description:
       'Retrouvez l’historique complet de chaque EPI : fabrication, achat, mise en service et chaque contrôle avec sa date, son auteur·e et son statut.',
     image: screenshotMobileControles,
     alt: "Historique d'un EPI sur mobile : dates de fabrication, d'achat, de mise en service et contrôles avec leur auteur·e et leur statut.",
   },
   {
-    title: 'Hors connexion',
+    title: 'Mode hors-connexion',
     description:
-      'Votre registre reste consultable même sans réseau : registre PDF, fiches EPI et contrôles.',
+      'Votre registre reste consultable même sans réseau : accéder aux registre PDF, aux fiches EPI et aux contrôles.',
     image: screenshotMobileHorsConnexion,
     alt: "Mode hors connexion de l'application mobile : registre PDF, fiches EPI et contrôles consultables sans réseau.",
   },
 ]
+
+/** Screenshot of a feature, or a placeholder while it is not available. */
+function Screenshot({
+  feature,
+  sizes,
+  placeholderClassName,
+}: {
+  feature: Feature
+  sizes: string
+  placeholderClassName: string
+}) {
+  if (!feature.image) {
+    return (
+      <div
+        role="img"
+        aria-label={feature.alt}
+        className={clsx(
+          'flex items-center justify-center bg-gray-100 text-sm text-gray-500',
+          placeholderClassName,
+        )}
+      >
+        Capture à venir
+      </div>
+    )
+  }
+
+  return (
+    <Image
+      src={feature.image}
+      alt={feature.alt}
+      sizes={sizes}
+      className="h-auto w-full"
+    />
+  )
+}
 
 function ChevronIcon({
   direction,
@@ -265,20 +315,18 @@ function Explorer() {
               >
                 {mode === 'web' ? (
                   <BrowserFrame>
-                    <Image
-                      src={feature.image}
-                      alt={feature.alt}
+                    <Screenshot
+                      feature={feature}
                       sizes="(min-width: 1024px) 57.5rem, 80vw"
-                      className="h-auto w-full"
+                      placeholderClassName="aspect-16/10"
                     />
                   </BrowserFrame>
                 ) : (
                   <PhoneMockup className="mx-auto w-[17.5rem]">
-                    <Image
-                      src={feature.image}
-                      alt={feature.alt}
+                    <Screenshot
+                      feature={feature}
                       sizes="17rem"
-                      className="h-auto w-full"
+                      placeholderClassName="aspect-[9/19]"
                     />
                   </PhoneMockup>
                 )}
@@ -310,11 +358,10 @@ function Carousel() {
           >
             <div className="flex h-[20.5rem] justify-center overflow-hidden pt-6">
               <PhoneMockup cropped className="h-fit w-[12.5rem] flex-none">
-                <Image
-                  src={feature.image}
-                  alt={feature.alt}
+                <Screenshot
+                  feature={feature}
                   sizes="12rem"
-                  className="h-auto w-full"
+                  placeholderClassName="aspect-[9/19]"
                 />
               </PhoneMockup>
             </div>
