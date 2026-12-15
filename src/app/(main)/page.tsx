@@ -1,13 +1,12 @@
-import { Audiences } from '@/components/Audiences'
 import { CallToAction } from '@/components/CallToAction'
 import { GuidemateBanner } from '@/components/GuidemateBanner'
 import { Faqs } from '@/components/Faqs'
+import { FeatureExplorer } from '@/components/FeatureExplorer'
+import { FeatureGrid } from '@/components/FeatureGrid'
 import { Hero } from '@/components/Hero'
+import { Highlights } from '@/components/Highlights'
 import Pricing from '@/components/Pricing'
-import { PrimaryFeatures } from '@/components/PrimaryFeatures'
 import { Reviews } from '@/components/Reviews'
-import { Specialisation } from '@/components/Specialisation'
-import { WebFeatures } from '@/components/WebPrimaryFeatures'
 import { JsonLd } from '@/components/JsonLd'
 import { appStoreUrl, playStoreUrl } from '@/config/links'
 import screenshotMobileDashboard from '@/images/mobile/dashboard.jpg'
@@ -199,10 +198,9 @@ export default function Home() {
     <>
       <JsonLd data={PageSchema} />
       <Hero />
-      <Specialisation />
-      <Audiences />
-      <PrimaryFeatures />
-      <WebFeatures />
+      <Highlights />
+      <FeatureExplorer />
+      <FeatureGrid />
       <GuidemateBanner />
       {/* <Reviews /> */}
       <Pricing />
