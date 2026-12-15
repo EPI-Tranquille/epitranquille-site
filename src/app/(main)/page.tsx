@@ -195,6 +195,12 @@ const PageSchema = [
   mobileApplicationSchema('Android', playStoreUrl),
 ]
 
+// Reviews are still placeholders: only shown locally and on Vercel preview
+// deployments, never in production.
+const showReviews =
+  process.env.NODE_ENV === 'development' ||
+  process.env.VERCEL_ENV === 'preview'
+
 export default function Home() {
   return (
     <>
@@ -205,7 +211,7 @@ export default function Home() {
       <Audiences />
       <FeatureExplorer />
       <FeatureGrid />
-      {/* <Reviews /> */}
+      {showReviews && <Reviews />}
       <Pricing />
       <CallToAction />
       <GuidemateBanner />
