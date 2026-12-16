@@ -46,15 +46,15 @@ export function Hero() {
     <section className="overflow-hidden border-b border-green-100 bg-[#f6fbf8]">
       <Container className="flex flex-col items-center pt-6 text-center sm:pt-16 lg:pt-20">
         <Link
-          href="/snapec"
+          href="/partenaires"
           className="group inline-flex items-center gap-2 rounded-full border border-green-200 bg-white py-1.5 pr-3.5 pl-1.5 text-sm text-green-950 transition-colors hover:border-green-300"
         >
           <span className="bg-primary rounded-full px-2.5 py-0.5 text-xs font-bold text-green-950">
-            SNAPEC
+            Partenaires
           </span>
-          <span className="sm:hidden">Compte offert</span>
+          <span className="sm:hidden">Tarifs préférentiels</span>
           <span className="hidden sm:inline">
-            Bénéficiez d'un compte gratuitement
+            Bénéficiez de tarifs préférentiels
           </span>
           <ArrowRightIcon className="h-4 w-4 flex-none transition-transform group-hover:translate-x-0.5" />
         </Link>
