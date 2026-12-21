@@ -152,8 +152,8 @@ export const navigation: Array<NavGroup | { label: string; href: string }> = [
         icon: PlayCircleIcon,
       },
       {
-        label: 'Blog',
-        href: '/blog',
+        label: 'Guide',
+        href: '/guide',
         description: 'Réglementation et bonnes pratiques',
         icon: DocumentIcon,
       },

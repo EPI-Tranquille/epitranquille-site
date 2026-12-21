@@ -6,7 +6,7 @@ export const contentType = OG_CONTENT_TYPE
 
 export default function Image() {
   return ogImage({
-    eyebrow: 'Blog',
+    eyebrow: 'Guide',
     title: 'Durée de vie des EPI : calcul et réforme',
     subtitle: 'Textile, plastique, métal : quand réformer un EPI',
     mobile: 'identifier-photo',

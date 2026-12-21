@@ -156,11 +156,11 @@ export default function GuidematePage() {
             <div className="custom-typography">
               <p>
                 Pour en savoir plus sur vos obligations, lisez notre{' '}
-                <Link href="/blog/pourquoi-registre-epi-obligatoire">
+                <Link href="/guide/pourquoi-registre-epi-obligatoire">
                   guide du registre EPI
                 </Link>{' '}
                 et notre guide sur la{' '}
-                <Link href="/blog/gestion-controle-epi">
+                <Link href="/guide/gestion-controle-epi">
                   gestion et le contrôle des EPI
                 </Link>
                 .

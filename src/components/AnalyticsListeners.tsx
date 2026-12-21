@@ -10,7 +10,7 @@ import { APP_HOST, pageName, track, withSiteCampaign } from '@/lib/analytics'
 // - clics sur les liens vers l'inscription, les stores, WhatsApp et le modèle Excel ;
 // - paramètres de campagne ajoutés aux liens vers l'appli (withSiteCampaign), avec ou sans accord ;
 // - lecture d'une vidéo intégrée (clic dans le cadre YouTube : la fenêtre perd le focus) ;
-// - lecture d'un article du blog jusqu'aux trois quarts.
+// - lecture d'un article du guide jusqu'aux trois quarts.
 // L'emplacement d'un lien est l'attribut data-placement le plus proche, sinon l'en-tête, le pied
 // de page ou l'id de la section qui le contient.
 
@@ -102,9 +102,9 @@ export function AnalyticsListeners() {
     return () => window.removeEventListener('blur', onBlur)
   }, [pathname])
 
-  // Article du blog lu aux trois quarts, une fois par page.
+  // Article du guide lu aux trois quarts, une fois par page.
   useEffect(() => {
-    if (!/^\/blog\/[^/]+/.test(pathname)) return
+    if (!/^\/guide\/[^/]+/.test(pathname)) return
     let sent = false
     function onScroll() {
       let scrollable =
@@ -113,7 +113,7 @@ export function AnalyticsListeners() {
       if (window.scrollY / scrollable >= 0.75) {
         sent = true
         track('article_read', {
-          slug: pathname.replace(/^\/blog\//, '').replace(/\/$/, ''),
+          slug: pathname.replace(/^\/guide\//, '').replace(/\/$/, ''),
           depth: 75,
         })
       }

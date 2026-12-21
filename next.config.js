@@ -8,6 +8,18 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   redirects() {
     return [
+      // Le blog est devenu le guide : les anciennes adresses (liens externes,
+      // résultats Google) redirigent définitivement vers les nouvelles.
+      {
+        source: '/blog',
+        destination: '/guide',
+        permanent: true,
+      },
+      {
+        source: '/blog/:path*',
+        destination: '/guide/:path*',
+        permanent: true,
+      },
       // URL imprimée dans le QR code des stickers : ne jamais la supprimer.
       // Changer uniquement `destination` pour la faire pointer ailleurs.
       // `permanent: false` (307) évite que navigateurs et proxies mettent la
