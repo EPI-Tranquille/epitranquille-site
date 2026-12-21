@@ -43,7 +43,7 @@ export async function GET() {
 
 ## Guides et articles
 
-${articles.map((article) => `- [${article.title}](${SITE_URL}/blog/${article.slug}): ${article.description}`).join('\n')}
+${articles.map((article) => `- [${article.title}](${SITE_URL}/guide/${article.slug}): ${article.description}`).join('\n')}
 
 ## Tutoriels vidéo
 

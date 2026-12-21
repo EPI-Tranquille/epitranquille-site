@@ -21,14 +21,14 @@ const navigation = {
     { name: 'FAQ', href: '/#faqs' },
   ],
   support: [
-    { name: 'Registre EPI', href: '/blog/pourquoi-registre-epi-obligatoire' },
-    { name: 'Gestion des EPI', href: '/blog/gestion-controle-epi' },
-    { name: 'Durée de vie des EPI', href: '/blog/duree-de-vie-epi' },
+    { name: 'Registre EPI', href: '/guide/pourquoi-registre-epi-obligatoire' },
+    { name: 'Gestion des EPI', href: '/guide/gestion-controle-epi' },
+    { name: 'Durée de vie des EPI', href: '/guide/duree-de-vie-epi' },
     {
       name: 'Modèle de registre EPI Excel',
-      href: '/blog/import-excel-vers-registre-numerique',
+      href: '/guide/import-excel-vers-registre-numerique',
     },
-    { name: 'Blog', href: '/blog' },
+    { name: 'Guide', href: '/guide' },
     { name: 'Tutoriels', href: '/tutoriels' },
   ],
   company: [

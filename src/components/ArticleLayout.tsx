@@ -42,7 +42,7 @@ export function ArticleLayout({
   slug: string
   children: React.ReactNode
 }) {
-  let url = `${SITE_URL}/blog/${slug}`
+  let url = `${SITE_URL}/guide/${slug}`
   let articleSchema: WithContext<BlogPosting> = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -75,18 +75,18 @@ export function ArticleLayout({
         data={[
           articleSchema,
           breadcrumbSchema([
-            { name: 'Blog', path: '/blog' },
-            { name: article.title, path: `/blog/${slug}` },
+            { name: 'Guide', path: '/guide' },
+            { name: article.title, path: `/guide/${slug}` },
           ]),
         ]}
       />
       <div className="mx-auto max-w-2xl">
         <Link
-          href="/blog"
+          href="/guide"
           className="group inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700"
         >
           <ArrowLeftIcon className="mr-2 h-4 w-4 stroke-gray-500 group-hover:stroke-gray-700" />
-          Retour au blog
+          Retour au guide
         </Link>
         <article className="mt-10">
           <header className="flex flex-col">

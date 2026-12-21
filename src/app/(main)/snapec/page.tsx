@@ -289,11 +289,11 @@ export default function SnapecPage() {
               </p>
               <p>
                 Pour en savoir plus sur vos obligations, lisez notre{' '}
-                <Link href="/blog/pourquoi-registre-epi-obligatoire">
+                <Link href="/guide/pourquoi-registre-epi-obligatoire">
                   guide du registre EPI
                 </Link>{' '}
                 et notre guide sur la{' '}
-                <Link href="/blog/duree-de-vie-epi">durée de vie des EPI</Link>.
+                <Link href="/guide/duree-de-vie-epi">durée de vie des EPI</Link>.
               </p>
             </div>
           </div>

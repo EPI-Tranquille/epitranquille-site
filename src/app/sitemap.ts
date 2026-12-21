@@ -61,7 +61,7 @@ const staticRoutes: Array<{
   { path: '/pour-qui', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/about', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/tutoriels', changeFrequency: 'weekly', priority: 0.7 },
-  { path: '/blog', changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/guide', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/snapec', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/guidemate', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/partenaires', changeFrequency: 'monthly', priority: 0.6 },
@@ -81,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let articles = await getAllArticles()
 
   let articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${SITE_URL}/blog/${article.slug}`,
+    url: `${SITE_URL}/guide/${article.slug}`,
     lastModified: new Date(article.date),
     changeFrequency: 'monthly',
     priority: 0.6,

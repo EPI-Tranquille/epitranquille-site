@@ -44,7 +44,7 @@ export function withSiteCampaign(
   return url.toString()
 }
 
-/** Page courante sous une forme courte pour utm_campaign : « accueil », « blog/duree-de-vie-epi ». */
+/** Page courante sous une forme courte pour utm_campaign : « accueil », « guide/duree-de-vie-epi ». */
 export function pageName(pathname: string): string {
   let trimmed = pathname.replace(/^\/+|\/+$/g, '')
   return trimmed || 'accueil'

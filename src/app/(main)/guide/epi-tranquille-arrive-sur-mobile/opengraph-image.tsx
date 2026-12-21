@@ -6,7 +6,7 @@ export const contentType = OG_CONTENT_TYPE
 
 export default function Image() {
   return ogImage({
-    eyebrow: 'Blog',
+    eyebrow: 'Actualités',
     title: 'EPI Tranquille arrive sur mobile',
     subtitle: 'iPhone et Android, même hors connexion',
     mobile: 'hors-connexion',

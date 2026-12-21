@@ -252,7 +252,7 @@ function VideoCard({ src, width }: { src: string | null; width: number }) {
 export interface OgImageOptions {
   /** Accroche principale (2 à 3 lignes maximum). */
   title: string
-  /** Petit libellé vert au-dessus de l'accroche (« Blog », « Tutoriel »…). */
+  /** Petit libellé vert au-dessus de l'accroche (« Guide », « Tutoriel »…). */
   eyebrow?: string
   /** Ligne sous l'accroche. */
   subtitle?: string
